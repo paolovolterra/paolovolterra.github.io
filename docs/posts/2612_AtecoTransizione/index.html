@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Paolo Volterra">
+<meta name="keywords" content="ATECO 2025, NACE Rev.&nbsp;2.1, classificazione delle attività economiche, Istat, Eurostat, tavola di raccordo">
+<meta name="description" content="Con ATECO 2025 la vecchia sezione J si divide in due, tutte le sezioni successive cambiano lettera e la divisione 45 scompare: le 36 divisioni che cambiano sezione, come leggerle e perché la revisione è europea.">
+
+<title>Da ATECO 2007 ad ATECO 2025 – Paolo Volterra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fa4f38eef25807c3a4d306831343ef48.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<script data-goatcounter="https://paolovolterra.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="stylesheet" href="../../MCC.css">
+<meta property="og:title" content="Da ATECO 2007 ad ATECO 2025 – Paolo Volterra">
+<meta property="og:description" content="Con ATECO 2025 la vecchia sezione J si divide in due, tutte le sezioni successive cambiano lettera e la divisione 45 scompare: le 36 divisioni che cambiano sezione, come leggerle e perché la revisione è europea.">
+<meta property="og:image" content="https://paolovolterra.com/posts/2612_AtecoTransizione/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
+<meta property="og:site_name" content="Paolo Volterra">
+<meta name="twitter:title" content="Da ATECO 2007 ad ATECO 2025 – Paolo Volterra">
+<meta name="twitter:description" content="Con ATECO 2025 la vecchia sezione J si divide in due, tutte le sezioni successive cambiano lettera e la divisione 45 scompare: le 36 divisioni che cambiano sezione, come leggerle e perché la revisione è europea.">
+<meta name="twitter:image" content="https://paolovolterra.com/posts/2612_AtecoTransizione/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Paolo Volterra</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Studi</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Chi sono</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../posts.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/paolovolterra"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/paolo-volterra-08596b6"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://bsky.app/profile/ghibbli.bsky.social"> <i class="bi bi-bluesky" role="img" aria-label="Bluesky">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.instagram.com/in_parole_semplici/"> <i class="bi bi-instagram" role="img" aria-label="Instagram">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://ghibbli863993.substack.com/"> <i class="bi bi-substack" role="img" aria-label="Substack">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Indice</h2>
+   
+  <ul>
+  <li><a href="#il-passaggio-in-sintesi" id="toc-il-passaggio-in-sintesi" class="nav-link active" data-scroll-target="#il-passaggio-in-sintesi"><span class="header-section-number">1</span> Il passaggio in sintesi</a></li>
+  <li><a href="#le-divisioni-che-cambiano-sezione" id="toc-le-divisioni-che-cambiano-sezione" class="nav-link" data-scroll-target="#le-divisioni-che-cambiano-sezione"><span class="header-section-number">2</span> Le divisioni che cambiano sezione</a>
+  <ul class="collapse">
+  <li><a href="#come-leggere-la-tabella" id="toc-come-leggere-la-tabella" class="nav-link" data-scroll-target="#come-leggere-la-tabella"><span class="header-section-number">2.1</span> Come leggere la tabella</a></li>
+  </ul></li>
+  <li><a href="#gli-spostamenti-di-contenuto" id="toc-gli-spostamenti-di-contenuto" class="nav-link" data-scroll-target="#gli-spostamenti-di-contenuto"><span class="header-section-number">3</span> Gli spostamenti di contenuto</a></li>
+  <li><a href="#raggruppare-i-codici-fra-le-due-edizioni" id="toc-raggruppare-i-codici-fra-le-due-edizioni" class="nav-link" data-scroll-target="#raggruppare-i-codici-fra-le-due-edizioni"><span class="header-section-number">4</span> Raggruppare i codici fra le due edizioni</a></li>
+  <li><a href="#perché-la-classificazione-è-cambiata" id="toc-perché-la-classificazione-è-cambiata" class="nav-link" data-scroll-target="#perché-la-classificazione-è-cambiata"><span class="header-section-number">5</span> Perché la classificazione è cambiata</a></li>
+  <li><a href="#il-coordinamento-europeo" id="toc-il-coordinamento-europeo" class="nav-link" data-scroll-target="#il-coordinamento-europeo"><span class="header-section-number">6</span> Il coordinamento europeo</a></li>
+  <li><a href="#cautele-per-chi-usa-i-codici" id="toc-cautele-per-chi-usa-i-codici" class="nav-link" data-scroll-target="#cautele-per-chi-usa-i-codici"><span class="header-section-number">7</span> Cautele per chi usa i codici</a></li>
+  <li><a href="#riferimenti" id="toc-riferimenti" class="nav-link" data-scroll-target="#riferimenti">Riferimenti</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/paolovolterra/paolovolterra.github.io/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Da ATECO 2007 ad ATECO 2025</h1>
+<p class="subtitle lead">Che cosa cambia nella classificazione delle attività economiche e come leggere il passaggio</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Dati e metodo</div>
+    <div class="quarto-category">Imprese</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Con ATECO 2025 la vecchia sezione J si divide in due, tutte le sezioni successive cambiano lettera e la divisione 45 scompare: le 36 divisioni che cambiano sezione, come leggerle e perché la revisione è europea.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autore/Autrice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Paolo Volterra <a href="https://orcid.org/0009-0004-2229-7519" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data di Pubblicazione</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">1 dicembre 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Data di modifica</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">10 dicembre 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Sommario</div>
+    <p><strong>Italiano.</strong> Dal 2025 la classificazione delle attività economiche usata in Italia è ATECO 2025, versione nazionale della classificazione europea NACE Rev.&nbsp;2.1. Il passaggio non è un semplice aggiornamento dei codici: la vecchia sezione J è divisa in due, tutte le sezioni successive cambiano lettera, la divisione 45 del commercio e della riparazione di autoveicoli è soppressa e uno stesso codice numerico può indicare attività diverse nelle due edizioni. Il documento elenca le 36 divisioni che cambiano sezione, distingue il semplice cambio di lettera dal cambio di nome e dallo spostamento di contenuto, spiega perché la revisione è stata fatta e come è coordinata a livello europeo, e indica le cautele per chi usa i codici in serie storiche o in regole amministrative.</p>
+    <p><strong>English.</strong> Since 2025 the classification of economic activities used in Italy is ATECO 2025, the national version of the European NACE Rev.&nbsp;2.1. The change is more than a code update: the former section J is split in two, every following section moves one letter forward, division 45 (trade and repair of motor vehicles) is abolished, and the same numerical code may denote different activities in the two editions. The paper lists the 36 divisions that change section, separates the change of letter from the change of name and the shift of content, explains why the revision was made and how it is coordinated at European level, and sets out the precautions for anyone using the codes in time series or administrative rules.</p>
+  </div>
+</div>
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Parole chiave</div>
+    <p>ATECO 2025, NACE Rev.&nbsp;2.1, classificazione delle attività economiche, Istat, Eurostat, tavola di raccordo</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="il-passaggio-in-sintesi" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Il passaggio in sintesi</h1>
+<p>Fino al 2024 la classificazione delle attività economiche in uso in Italia è stata ATECO 2007, aggiornata due volte, nel 2021 e nel 2022. Gli aggiornamenti hanno toccato solo i livelli nazionali, cioè categorie e sottocategorie; sezioni, divisioni, gruppi e classi sono rimasti quelli del 2007. ATECO 2025 è invece una nuova classificazione, che cambia anche i livelli superiori <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>.</p>
+<div class="cell" data-execution_count="2">
+<div id="tbl-livelli" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-livelli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;1: Numero di codici per livello: ATECO 2007, aggiornamenti 2021 e 2022, ATECO 2025
+</figcaption>
+<div aria-describedby="tbl-livelli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="2">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 14%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Livello</th>
+<th style="text-align: right;">ATECO 2007</th>
+<th style="text-align: right;">ATECO 2007 agg. 2021</th>
+<th style="text-align: right;">ATECO 2007 agg. 2022</th>
+<th style="text-align: right;">ATECO 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 Sezioni</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2 Divisioni</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 Gruppi</td>
+<td style="text-align: right;">272</td>
+<td style="text-align: right;">272</td>
+<td style="text-align: right;">272</td>
+<td style="text-align: right;">287</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4 Classi</td>
+<td style="text-align: right;">615</td>
+<td style="text-align: right;">615</td>
+<td style="text-align: right;">615</td>
+<td style="text-align: right;">651</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5 Categorie</td>
+<td style="text-align: right;">918</td>
+<td style="text-align: right;">918</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">920</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6 Sottocategorie</td>
+<td style="text-align: right;">1.224</td>
+<td style="text-align: right;">1.226</td>
+<td style="text-align: right;">1.241</td>
+<td style="text-align: right;">1.290</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Totale</td>
+<td style="text-align: right;">3.138</td>
+<td style="text-align: right;">3.140</td>
+<td style="text-align: right;">3.157</td>
+<td style="text-align: right;">3.257</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Fonte: Istat, presentazione «Dalla classificazione NACE Rev.&nbsp;2.1 alla classificazione Ateco 2025», 9 ottobre 2025, slide 11 <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>; le colonne dell’aggiornamento 2022 e di ATECO 2025 sono ricalcolate dalla tavola di raccordo Istat, aggiornamento 2026 <span class="citation" data-cites="istat2026RaccordoAteco"><a href="#ref-istat2026RaccordoAteco" role="doc-biblioref">[2]</a></span>.</p>
+<p><em>In parole semplici:</em> con gli aggiornamenti di ATECO 2007 sono cambiati solo i codici più dettagliati, quelli a cinque e sei cifre; con ATECO 2025 cambiano per la prima volta anche sezioni, divisioni, gruppi e classi.</p>
+<p>Dal 1° gennaio 2025 in Italia è in vigore una nuova classificazione delle attività economiche, ATECO 2025, adottata operativamente dal 1° aprile 2025 <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>. ATECO è la versione italiana della classificazione europea NACE, e ATECO 2025 deriva dalla NACE Rev.&nbsp;2.1, adottata con il regolamento delegato (UE) 2023/137 della Commissione <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Rispetto ad ATECO 2007 nell’aggiornamento 2022, le sezioni passano da 21 a 22 e le divisioni da 88 a 87 <span class="citation" data-cites="istat2026RaccordoAteco"><a href="#ref-istat2026RaccordoAteco" role="doc-biblioref">[2]</a></span>. Il numero complessivo dei codici, su tutti i livelli, sale da 3.157 a 3.257: 970 codici sono cancellati e 1.070 inseriti <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>.</p>
+<p>Tre cambiamenti contano per chi usa la classificazione. Il primo è la divisione della vecchia sezione J «Servizi di informazione e comunicazione» in due sezioni: J, che comprende editoria, radio-televisione e contenuti, e la nuova K, che comprende telecomunicazioni, programmazione e consulenza informatica e infrastrutture informatiche. Per effetto di questa divisione tutte le sezioni successive avanzano di una lettera <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Il secondo è la soppressione della divisione 45, che raccoglieva commercio e riparazione di autoveicoli e motocicli. Il terzo è che uno stesso codice numerico presente nelle due edizioni può indicare un contenuto diverso, per cui due codici uguali non garantiscono la stessa attività <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+</section>
+<section id="le-divisioni-che-cambiano-sezione" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Le divisioni che cambiano sezione</h1>
+<p>La tabella elenca le divisioni la cui sezione è diversa fra ATECO 2007 e ATECO 2025, ricavate dalla tavola di raccordo bidirezionale pubblicata dall’Istat <span class="citation" data-cites="istat2026RaccordoAteco"><a href="#ref-istat2026RaccordoAteco" role="doc-biblioref">[2]</a></span>. L’aggiornamento 2022 di ATECO 2007 ha le stesse sezioni di ATECO 2007, per cui il confronto vale per entrambe le versioni.</p>
+<section id="come-leggere-la-tabella" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="come-leggere-la-tabella"><span class="header-section-number">2.1</span> Come leggere la tabella</h2>
+<p>Ogni riga è una divisione, cioè un codice a due cifre, la cui sezione, indicata da una lettera, cambia fra le due edizioni. Per ciascuna edizione le colonne riportano la descrizione ufficiale della divisione, la lettera della sezione e la descrizione della sezione. Le descrizioni sono ripetute anche quando non cambiano, in modo che ogni riga si possa leggere da sola. Le righe sono 36: le 35 divisioni dalla 61 alla 99 presenti nella classificazione e la divisione 45. Tutte le altre divisioni restano nella sezione che avevano.</p>
+<p>Il cambiamento si presenta in tre forme, che vanno tenute distinte.</p>
+<p>La prima è il <strong>cambio di lettera della sezione</strong>. La divisione conserva il suo codice, ma la sezione che la contiene prende la lettera successiva, per lo slittamento descritto sopra. In alcuni casi la sezione cambia anche nome: la vecchia N «Noleggio, agenzie di viaggio, servizi di supporto alle imprese» diventa la O «Attività amministrative e di servizi di supporto», la vecchia Q «Sanità e assistenza sociale» diventa la R «Attività per la salute umana e di assistenza sociale». In altri il nome resta lo stesso: le attività finanziarie e assicurative passano da K a L, le attività immobiliari da L a M, le attività professionali da M a N.</p>
+<p>La seconda è il <strong>cambio di nome della divisione</strong>. 26 delle 35 divisioni che cambiano lettera hanno anche una descrizione diversa. Nella maggior parte dei casi è una riformulazione: la 62, per esempio, passa da «Produzione di software, consulenza informatica e attività connesse» ad «Attività di programmazione, consulenza informatica e attività connesse». In alcuni casi cambia anche il contenuto: la 95 comprende in ATECO 2025 anche la riparazione di autoveicoli e motocicli, che in ATECO 2007 stava nella 45.</p>
+<p>La terza è la <strong>soppressione della divisione 45</strong>. La divisione non esiste più in ATECO 2025, ma la sezione G a cui apparteneva resta. Il suo contenuto è ripartito fra le divisioni 46 e 47 della sezione G, per il commercio, e la divisione 95 della sezione T, per la riparazione: per questo la riga della 45 riporta in ATECO 2025 le sezioni G e T.</p>
+<div class="cell" data-execution_count="3">
+<div id="tbl-divisioni" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-divisioni-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;2: Divisioni ATECO che cambiano sezione fra ATECO 2007 e ATECO 2025
+</figcaption>
+<div aria-describedby="tbl-divisioni-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Divisione</th>
+<th style="text-align: left;">Descrizione divisione 2007</th>
+<th style="text-align: left;">Descrizione divisione 2025</th>
+<th style="text-align: center;">Sezione 2007</th>
+<th style="text-align: left;">Descrizione sezione 2007</th>
+<th style="text-align: center;">Sezione 2025</th>
+<th style="text-align: left;">Descrizione sezione 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">45</td>
+<td style="text-align: left;">Commercio all’ingrosso e al dettaglio e riparazione di autoveicoli e motocicli</td>
+<td style="text-align: left;">Soppressa: contenuto nelle divisioni 46, 47, 95</td>
+<td style="text-align: center;">G</td>
+<td style="text-align: left;">Commercio all’ingrosso e al dettaglio; riparazione di autoveicoli e motocicli</td>
+<td style="text-align: center;">G, T</td>
+<td style="text-align: left;">G: Commercio all’ingrosso e al dettaglio; T: Altre attività di servizi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">61</td>
+<td style="text-align: left;">Telecomunicazioni</td>
+<td style="text-align: left;">Telecomunicazioni</td>
+<td style="text-align: center;">J</td>
+<td style="text-align: left;">Servizi di informazione e comunicazione</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: left;">Telecomunicazioni, programmazione e consulenza informatica, infrastrutture informatiche e altre attività dei servizi d’informazione</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">62</td>
+<td style="text-align: left;">Produzione di software, consulenza informatica e attività connesse</td>
+<td style="text-align: left;">Attività di programmazione, consulenza informatica e attività connesse</td>
+<td style="text-align: center;">J</td>
+<td style="text-align: left;">Servizi di informazione e comunicazione</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: left;">Telecomunicazioni, programmazione e consulenza informatica, infrastrutture informatiche e altre attività dei servizi d’informazione</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">63</td>
+<td style="text-align: left;">Attività dei servizi d’informazione e altri servizi informatici</td>
+<td style="text-align: left;">Infrastrutture informatiche, elaborazione dati, hosting e altri servizi di informazione</td>
+<td style="text-align: center;">J</td>
+<td style="text-align: left;">Servizi di informazione e comunicazione</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: left;">Telecomunicazioni, programmazione e consulenza informatica, infrastrutture informatiche e altre attività dei servizi d’informazione</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">64</td>
+<td style="text-align: left;">Attività di servizi finanziari (escluse le assicurazioni e i fondi pensione)</td>
+<td style="text-align: left;">Attività dei servizi finanziari, escluse le assicurazioni e i fondi pensione</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: left;">Attività finanziarie e assicurative</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: left;">Attività finanziarie e assicurative</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">65</td>
+<td style="text-align: left;">Assicurazioni, riassicurazioni e fondi pensione (escluse le assicurazioni sociali obbligatorie)</td>
+<td style="text-align: left;">Assicurazioni, riassicurazioni e fondi pensione, escluse le assicurazioni sociali obbligatorie</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: left;">Attività finanziarie e assicurative</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: left;">Attività finanziarie e assicurative</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">Attività ausiliarie dei servizi finanziari e delle attività assicurative</td>
+<td style="text-align: left;">Attività ausiliarie dei servizi finanziari e delle attività assicurative</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: left;">Attività finanziarie e assicurative</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: left;">Attività finanziarie e assicurative</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">68</td>
+<td style="text-align: left;">Attività immobiliari</td>
+<td style="text-align: left;">Attività immobiliari</td>
+<td style="text-align: center;">L</td>
+<td style="text-align: left;">Attività immobiliari</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività immobiliari</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">69</td>
+<td style="text-align: left;">Attività legali e contabilità</td>
+<td style="text-align: left;">Attività legali e di contabilità</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">70</td>
+<td style="text-align: left;">Attività di direzione aziendale e di consulenza gestionale</td>
+<td style="text-align: left;">Attività di sedi centrali e consulenza gestionale</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">71</td>
+<td style="text-align: left;">Attività degli studi di architettura e d’ingegneria; collaudi ed analisi tecniche</td>
+<td style="text-align: left;">Attività di architettura e ingegneria; collaudi e analisi tecniche</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">72</td>
+<td style="text-align: left;">Ricerca scientifica e sviluppo</td>
+<td style="text-align: left;">Ricerca scientifica e sviluppo</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">73</td>
+<td style="text-align: left;">Pubblicità e ricerche di mercato</td>
+<td style="text-align: left;">Attività di pubblicità, ricerche di mercato e pubbliche relazioni</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">74</td>
+<td style="text-align: left;">Altre attività professionali, scientifiche e tecniche</td>
+<td style="text-align: left;">Altre attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">75</td>
+<td style="text-align: left;">Servizi veterinari</td>
+<td style="text-align: left;">Servizi veterinari</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Attività professionali, scientifiche e tecniche</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">77</td>
+<td style="text-align: left;">Attività di noleggio e leasing operativo</td>
+<td style="text-align: left;">Attività di noleggio e leasing operativo</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Noleggio, agenzie di viaggio, servizi di supporto alle imprese</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">Attività amministrative e di servizi di supporto</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">78</td>
+<td style="text-align: left;">Attività di ricerca, selezione, fornitura di personale</td>
+<td style="text-align: left;">Attività di ricerca, selezione, fornitura di risorse umane</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Noleggio, agenzie di viaggio, servizi di supporto alle imprese</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">Attività amministrative e di servizi di supporto</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">Attività dei servizi delle agenzie di viaggio, dei tour operator e servizi di prenotazione e attività connesse</td>
+<td style="text-align: left;">Attività di agenzie di viaggio, tour operator e altri servizi di prenotazione e attività connesse</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Noleggio, agenzie di viaggio, servizi di supporto alle imprese</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">Attività amministrative e di servizi di supporto</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">Servizi di vigilanza e investigazione</td>
+<td style="text-align: left;">Attività di investigazione e vigilanza</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Noleggio, agenzie di viaggio, servizi di supporto alle imprese</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">Attività amministrative e di servizi di supporto</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">81</td>
+<td style="text-align: left;">Attività di servizi per edifici e paesaggio</td>
+<td style="text-align: left;">Attività di servizi per edifici e per la cura del paesaggio</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Noleggio, agenzie di viaggio, servizi di supporto alle imprese</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">Attività amministrative e di servizi di supporto</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">82</td>
+<td style="text-align: left;">Attività di supporto per le funzioni d’ufficio e altri servizi di supporto alle imprese</td>
+<td style="text-align: left;">Attività amministrative, di supporto per le funzioni di ufficio e altri servizi di supporto alle imprese</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: left;">Noleggio, agenzie di viaggio, servizi di supporto alle imprese</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">Attività amministrative e di servizi di supporto</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">84</td>
+<td style="text-align: left;">Amministrazione pubblica e difesa; assicurazione sociale obbligatoria</td>
+<td style="text-align: left;">Amministrazione pubblica e difesa; assicurazione sociale obbligatoria</td>
+<td style="text-align: center;">O</td>
+<td style="text-align: left;">Amministrazione pubblica e difesa; assicurazione sociale obbligatoria</td>
+<td style="text-align: center;">P</td>
+<td style="text-align: left;">Amministrazione pubblica e difesa; assicurazione sociale obbligatoria</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">85</td>
+<td style="text-align: left;">Istruzione</td>
+<td style="text-align: left;">Istruzione e formazione</td>
+<td style="text-align: center;">P</td>
+<td style="text-align: left;">Istruzione</td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: left;">Istruzione e formazione</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">86</td>
+<td style="text-align: left;">Assistenza sanitaria</td>
+<td style="text-align: left;">Attività per la salute umana</td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: left;">Sanità e assistenza sociale</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">Attività per la salute umana e di assistenza sociale</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">87</td>
+<td style="text-align: left;">Servizi di assistenza sociale residenziale</td>
+<td style="text-align: left;">Attività di assistenza residenziale</td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: left;">Sanità e assistenza sociale</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">Attività per la salute umana e di assistenza sociale</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">88</td>
+<td style="text-align: left;">Assistenza sociale non residenziale</td>
+<td style="text-align: left;">Attività di assistenza sociale non residenziale</td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: left;">Sanità e assistenza sociale</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">Attività per la salute umana e di assistenza sociale</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">90</td>
+<td style="text-align: left;">Attività creative, artistiche e di intrattenimento</td>
+<td style="text-align: left;">Attività di creazione artistica e rappresentazioni artistiche</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">Attività artistiche, sportive, di intrattenimento e divertimento</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">Attività artistiche, sportive e di divertimento</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">91</td>
+<td style="text-align: left;">Attività di biblioteche, archivi, musei ed altre attività culturali</td>
+<td style="text-align: left;">Attività di biblioteche, archivi, musei e altre attività culturali</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">Attività artistiche, sportive, di intrattenimento e divertimento</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">Attività artistiche, sportive e di divertimento</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">92</td>
+<td style="text-align: left;">Attività riguardanti le lotterie, le scommesse, le case da gioco</td>
+<td style="text-align: left;">Attività di scommesse, lotterie e altri giochi d’azzardo</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">Attività artistiche, sportive, di intrattenimento e divertimento</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">Attività artistiche, sportive e di divertimento</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">93</td>
+<td style="text-align: left;">Attività sportive, di intrattenimento e di divertimento</td>
+<td style="text-align: left;">Attività sportive, di intrattenimento e divertimento</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: left;">Attività artistiche, sportive, di intrattenimento e divertimento</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">Attività artistiche, sportive e di divertimento</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">94</td>
+<td style="text-align: left;">Attività di organizzazioni associative</td>
+<td style="text-align: left;">Attività delle organizzazioni associative</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">Altre attività di servizi</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">Altre attività di servizi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">95</td>
+<td style="text-align: left;">Riparazione di computer e di beni per uso personale e per la casa</td>
+<td style="text-align: left;">Riparazione e manutenzione di computer, beni per uso personale e per la casa, autoveicoli e motocicli</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">Altre attività di servizi</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">Altre attività di servizi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">96</td>
+<td style="text-align: left;">Altre attività di servizi per la persona</td>
+<td style="text-align: left;">Attività di servizi alla persona</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: left;">Altre attività di servizi</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">Altre attività di servizi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">97</td>
+<td style="text-align: left;">Attività di famiglie e convivenze come datori di lavoro per personale domestico</td>
+<td style="text-align: left;">Attività di famiglie e convivenze come datori di lavoro per personale domestico</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">Attività di famiglie e convivenze come datori di lavoro per personale domestico; produzione di beni e servizi indifferenziati per uso proprio da parte di famiglie e convivenze</td>
+<td style="text-align: center;">U</td>
+<td style="text-align: left;">Attività di famiglie e convivenze come datori di lavoro per personale domestico e produzione di beni e servizi indifferenziati per uso proprio da parte di famiglie e convivenze</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98</td>
+<td style="text-align: left;">Produzione di beni e servizi indifferenziati per uso proprio da parte di famiglie e convivenze</td>
+<td style="text-align: left;">Produzione di beni e di servizi indifferenziati per uso proprio da parte di famiglie e convivenze</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;">Attività di famiglie e convivenze come datori di lavoro per personale domestico; produzione di beni e servizi indifferenziati per uso proprio da parte di famiglie e convivenze</td>
+<td style="text-align: center;">U</td>
+<td style="text-align: left;">Attività di famiglie e convivenze come datori di lavoro per personale domestico e produzione di beni e servizi indifferenziati per uso proprio da parte di famiglie e convivenze</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">99</td>
+<td style="text-align: left;">Organizzazioni ed organismi extraterritoriali</td>
+<td style="text-align: left;">Attività di organizzazioni e organismi extraterritoriali</td>
+<td style="text-align: center;">U</td>
+<td style="text-align: left;">Organizzazioni ed organismi extraterritoriali</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: left;">Attività di organizzazioni e organismi extraterritoriali</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Fonte: Istat, tavola di raccordo bidirezionale ATECO 2025–ATECO 2022, aggiornamento 2026; elaborazione dell’autore.</p>
+<p><em>In parole semplici:</em> dalla divisione 61 in poi tutte le divisioni cambiano lettera, perché è stata creata una sezione nuova in mezzo all’alfabeto; spesso cambia anche il nome, quasi sempre senza cambiare l’attività. La sola divisione che scompare è la 45, il cui contenuto passa al commercio e alla riparazione.</p>
+<p>La sezione si assegna alla divisione: gruppi, classi, categorie e sottocategorie di ciascuna divisione elencata seguono la stessa sezione e cambiano lettera con essa, anche se il loro codice numerico resta uguale.</p>
+</section>
+</section>
+<section id="gli-spostamenti-di-contenuto" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Gli spostamenti di contenuto</h1>
+<p>Oltre al cambio di lettera, ATECO 2025 sposta una parte dei codici in divisioni diverse. La tavola di raccordo dell’Istat collega i codici a sei cifre delle due edizioni: delle 2.748 corrispondenze, 402 collegano codici di divisioni diverse e 309 portano l’attività in una sezione diversa da quella in cui la divisione di partenza si trova in ATECO 2025 <span class="citation" data-cites="istat2026RaccordoAteco"><a href="#ref-istat2026RaccordoAteco" role="doc-biblioref">[2]</a></span>.</p>
+<p>Il caso più evidente è la divisione 45.</p>
+<div class="cell" data-execution_count="4">
+<div id="tbl-div45" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-div45-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;3: Destinazione in ATECO 2025 dei codici a sei cifre della divisione 45
+</figcaption>
+<div aria-describedby="tbl-div45-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 57%">
+<col style="width: 12%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Divisione ATECO 2025</th>
+<th style="text-align: left;">Descrizione</th>
+<th style="text-align: left;">Sezione ATECO 2025</th>
+<th style="text-align: right;">Corrispondenze a sei cifre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">46</td>
+<td style="text-align: left;">Commercio all’ingrosso</td>
+<td style="text-align: left;">G</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">47</td>
+<td style="text-align: left;">Commercio al dettaglio</td>
+<td style="text-align: left;">G</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">95</td>
+<td style="text-align: left;">Riparazione e manutenzione di computer, beni per uso personale e per la casa, autoveicoli e motocicli</td>
+<td style="text-align: left;">T</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Fonte: Istat, tavola di raccordo bidirezionale ATECO 2025–ATECO 2022, aggiornamento 2026; elaborazione dell’autore.</p>
+<p><em>In parole semplici:</em> le attività che stavano nella divisione 45 non spariscono, ma vengono distribuite fra il commercio all’ingrosso, il commercio al dettaglio e le riparazioni; chi conta le imprese di questa divisione nelle serie storiche deve ricostruirla da queste tre.</p>
+<p>Per questi codici il confronto fra le due edizioni non si può fare per divisione: serve la tavola di raccordo a sei cifre.</p>
+</section>
+<section id="raggruppare-i-codici-fra-le-due-edizioni" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Raggruppare i codici fra le due edizioni</h1>
+<p>Chi aggrega dati per settore deve chiedersi se un’attività che in ATECO 2007 stava in un certo raggruppamento (una divisione, una sezione) sta ancora nello stesso raggruppamento in ATECO 2025. Il cambio di lettera delle sezioni non pone questo problema: la sezione delle attività finanziarie si chiama K in ATECO 2007 e L in ATECO 2025, ma contiene le stesse divisioni, e basta tradurre la lettera. Il problema riguarda le attività che passano a un raggruppamento diverso per contenuto.</p>
+<p>La tabella misura il fenomeno a ogni livello. Per ciascun codice dell’aggiornamento 2022 di ATECO 2007, a sei, cinque, quattro, tre e due cifre, si guardano le sue corrispondenze nella tavola di raccordo e si verifica se tutto il suo contenuto resta nella stessa divisione e nella stessa sezione, se ne esce solo una parte o se ne esce tutto. La sezione è confrontata per contenuto, cioè tenendo conto del cambio di lettera.</p>
+<div class="cell" data-execution_count="6">
+<div id="tbl-raggruppamenti" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-raggruppamenti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;4: Codici dell’aggiornamento 2022 di ATECO 2007 secondo la divisione e la sezione in cui finisce il loro contenuto in ATECO 2025
+</figcaption>
+<div aria-describedby="tbl-raggruppamenti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 4%">
+<col style="width: 15%">
+<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Livello del codice</th>
+<th style="text-align: right;">Codici</th>
+<th style="text-align: right;">Divisione: tutto nella stessa</th>
+<th style="text-align: right;">Divisione: in parte altrove</th>
+<th style="text-align: right;">Divisione: tutto altrove</th>
+<th style="text-align: right;">Sezione: tutto nella stessa</th>
+<th style="text-align: right;">Sezione: in parte altrove</th>
+<th style="text-align: right;">Sezione: tutto altrove</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sottocategoria (6 cifre)</td>
+<td style="text-align: right;">1.241</td>
+<td style="text-align: right;">1.137</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1.187</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Categoria (5 cifre)</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">827</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Classe (4 cifre)</td>
+<td style="text-align: right;">615</td>
+<td style="text-align: right;">533</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">571</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gruppo (3 cifre)</td>
+<td style="text-align: right;">272</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Divisione (2 cifre)</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Fonte: Istat, tavola di raccordo bidirezionale ATECO 2025–ATECO 2022, aggiornamento 2026; elaborazione dell’autore su 2.748 corrispondenze fra codici a sei cifre.</p>
+<p><em>In parole semplici:</em> preso un singolo codice a sei cifre, quasi sempre la sua attività resta nella stessa divisione e nella stessa sezione. Salendo di livello, un raggruppamento contiene più codici e diventa più probabile che almeno uno di essi sia stato spostato: a livello di divisione quasi la metà perde una parte del proprio contenuto.</p>
+<p>Il quadro va letto in due direzioni. Per il singolo codice a sei cifre lo spostamento è raro: 1.137 codici su 1.241 restano interamente nella stessa divisione, 72 vi restano in parte e 32 passano interamente a un’altra. Per i raggruppamenti lo spostamento è frequente ma di solito parziale: 46 divisioni su 88 conservano tutto il loro contenuto, 41 ne perdono una parte e una sola, la 45, lo perde tutto. Nelle divisioni che perdono una parte, la quota di corrispondenze che esce è in mediana del 12%, ma supera il 75% nelle divisioni 41, 61, 62, 63, 82: fra queste le divisioni delle telecomunicazioni, dell’informatica e dei servizi di supporto alle imprese, che ATECO 2025 ha riorganizzato.</p>
+<p>Ne seguono due regole pratiche. Un aggregato per sezione o per divisione costruito in ATECO 2007 non coincide con l’aggregato con lo stesso nome in ATECO 2025, anche dopo aver tradotto la lettera: per confrontarli bisogna ricondurre i dati a una sola edizione attraverso la tavola di raccordo, al livello più fine disponibile. E un codice a sei cifre identico nelle due edizioni non garantisce la stessa attività: delle 569 corrispondenze con codice identico, 127 collegano codici che cambiano anche lettera di sezione (il 64.11.00, per esempio, passa dalla sezione K alla L), e alcuni codici presenti in entrambe le edizioni indicano attività diverse.</p>
+</section>
+<section id="perché-la-classificazione-è-cambiata" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Perché la classificazione è cambiata</h1>
+<p>La revisione è europea. Nel 2018 il Comitato del sistema statistico europeo ha avviato la revisione della NACE Rev.&nbsp;2 per tenere conto dei cambiamenti avvenuti nelle attività economiche, come la digitalizzazione, la globalizzazione e la maggiore attenzione a benessere e sostenibilità <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3]</a></span>. I temi su cui ATECO 2025 interviene sono i servizi di intermediazione, anche su piattaforme digitali, ricondotti alla filiera del servizio intermediato; l’ambiente e la sostenibilità, con l’energia da fonti rinnovabili, la micromobilità e il commercio dell’usato; il turismo e la cultura; la salute umana, che sostituisce il concetto di «sanità» <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>. La classificazione non distingue fra attività svolte con modalità digitali e tradizionali, per cui non esistono codici specifici per il commercio via Internet o per il fintech, e il commercio della sezione G riguarda solo i beni fisici <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>.</p>
+<p>Per la versione italiana l’Istat ha raccolto proposte dal 2022 e ha svolto una ricognizione pubblica nell’autunno 2023; la classificazione è stata inviata a Eurostat a luglio 2024 e approvata il 18 novembre 2024 <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a></span>.</p>
+</section>
+<section id="il-coordinamento-europeo" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Il coordinamento europeo</h1>
+<p>La riclassificazione è coordinata con Eurostat e con gli altri Paesi dell’Unione, e la versione italiana è vincolata a quella europea.</p>
+<p>La revisione è stata condotta da una task force di rappresentanti degli istituti nazionali di statistica, presieduta da Eurostat, e la struttura della NACE Rev.&nbsp;2.1 è stata validata nel maggio 2022 <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3]</a></span>. Il regolamento NACE impone l’uso della classificazione in tutto lo Spazio economico europeo: le statistiche per attività economica devono essere prodotte secondo la NACE o secondo una classificazione nazionale derivata da essa <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3]</a></span>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Il regolamento delegato 2023/137 è obbligatorio in tutti i suoi elementi e direttamente applicabile in tutti gli Stati membri <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3]</a></span>.</p>
+<p>Le versioni nazionali, come ATECO, devono rientrare nella struttura e nella gerarchia della NACE, di solito aggiungendo livelli di dettaglio, e con ogni aggiornamento vanno trasmesse alla Commissione per l’approvazione prima della pubblicazione <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3]</a></span>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Ne segue che sezioni, divisioni, gruppi e classi, fino alla quarta cifra, sono gli stessi in tutti i Paesi dell’Unione, mentre le categorie e sottocategorie a cinque e sei cifre sono nazionali.</p>
+<p>Il passaggio non avviene ovunque nello stesso momento: il regolamento 2023/137 fissa date diverse per dominio statistico, dal 1° gennaio 2025 al 1° gennaio 2031 <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3, pp. 410–411]</a></span>. Per questo, nei prossimi anni, statistiche diverse sulla stessa economia potranno essere pubblicate secondo edizioni diverse della classificazione.</p>
+</section>
+<section id="cautele-per-chi-usa-i-codici" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Cautele per chi usa i codici</h1>
+<p>Il regolamento europeo riguarda le statistiche. I testi amministrativi che usano la classificazione, come le regole di accesso a un incentivo o a una garanzia pubblica, restano scritti nell’edizione in cui sono stati emanati finché chi li ha emanati non li aggiorna.</p>
+<p>Un esempio sono le Disposizioni operative del Fondo di garanzia per le PMI, in vigore dal 13 ottobre 2023, che escludono dalla garanzia le attività delle sezioni K (divisioni 64 e 65), O, T e U di ATECO 2007 <span class="citation" data-cites="mcc2023DisposizioniOperative"><a href="#ref-mcc2023DisposizioniOperative" role="doc-biblioref">[4]</a></span>. In ATECO 2025 le stesse attività stanno nelle sezioni L, P, U e V, mentre la lettera K indica telecomunicazioni e informatica e la lettera O le attività amministrative e di supporto. Un codice ATECO 2025 va quindi confrontato con regole scritte in ATECO 2007 attraverso la divisione, cioè le due cifre, e non attraverso la lettera; per i codici che cambiano divisione, come quelli della 45, attraverso la tavola di raccordo a sei cifre.</p>
+<p>Le stesse cautele valgono per le serie storiche per settore: una serie che passa da ATECO 2007 ad ATECO 2025 ha una discontinuità per le divisioni il cui contenuto si sposta, anche quando il codice resta lo stesso.</p>
+<hr>
+<p><strong>Nota metodologica</strong></p>
+<p>Questo documento nasce dall’interazione di tre componenti. L’autore definisce le domande, esercita il giudizio critico e assume la responsabilità scientifica ed editoriale del risultato. Strumenti di intelligenza artificiale generativa sono impiegati a supporto della ricerca bibliografica, della lettura, della sintesi, della riorganizzazione argomentativa e della revisione del testo. Un’infrastruttura open source sviluppata dall’autore automatizza il reperimento, l’armonizzazione e il controllo dei dati dalle fonti statistiche ufficiali, e mantiene l’elaborazione documentata e riproducibile.</p>
+<p>Le fonti sono pubblicamente accessibili e citate con la loro denominazione ufficiale; l’analisi è pertanto integralmente auditabile e replicabile da terzi a partire da esse. Le tabelle e i grafici sono elaborazioni dell’autore: calcoli, aggregazioni, trasformazioni e scelte di rappresentazione sono attribuibili all’autore e non agli enti produttori dei dati.</p>
+<p>La responsabilità per le fonti utilizzate, le analisi condotte, le elaborazioni effettuate, le interpretazioni proposte e le conclusioni formulate resta interamente in capo all’autore. L’intelligenza artificiale è stata impiegata come ambiente di supporto cognitivo ed editoriale, non come fonte primaria, autore autonomo o sostituto del giudizio critico.</p>
+</section>
+<section id="riferimenti" class="level1 unnumbered">
+<h1 class="unnumbered">Riferimenti</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-alonzi2025Ateco2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">F. Alonzi, <span>«Dalla classificazione NACE Rev. 2.1 alla classificazione Ateco 2025»</span>. Istat, Direzione centrale per le statistiche economiche, presentazione del 9 ottobre 2025, 2025. Disponibile su: <a href="https://www.istat.it/wp-content/uploads/2025/10/ALONZI_La_nuova_classificazione_ATECO_9ottobre2025.pdf">https://www.istat.it/wp-content/uploads/2025/10/ALONZI_La_nuova_classificazione_ATECO_9ottobre2025.pdf</a></div>
+</div>
+<div id="ref-istat2026RaccordoAteco" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Istat, <span>«Relazioni di corrispondenza tra le classificazioni ATECO 2025 e ATECO 2022: aggiornamento 2026»</span>. 2026. Disponibile su: <a href="https://www.istat.it/notizia/relazioni-corrispondenza-ateco-2025-ateco-2022-aggiornamento-2026/">https://www.istat.it/notizia/relazioni-corrispondenza-ateco-2025-ateco-2022-aggiornamento-2026/</a></div>
+</div>
+<div id="ref-eurostat2026Nace21" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Eurostat, <em>NACE Rev. 2.1 – Statistical classification of economic activities in the European Union</em>. Publications Office of the European Union, 2026.</div>
+</div>
+<div id="ref-mcc2023DisposizioniOperative" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Mediocredito Centrale – Fondo di Garanzia per le PMI, <span>«Disposizioni operative del Fondo di garanzia per le PMI»</span>. Approvate con decreto del Ministro delle imprese e del made in Italy del 2 agosto 2023, in vigore dal 13 ottobre 2023, 2023.</div>
+</div>
+</div>
+
+
+</section>
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Torna in cima</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Note</h2>
+
+<ol>
+<li id="fn1"><p>«Ateco è la versione italiana della classificazione europea NACE definita da Eurostat.» <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a>, slide 3</span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>«Tutte le altre sezioni successive già presenti nella versione precedente della classificazione avanzano di una lettera nell’alfabeto.» <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a>, slide 11</span><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>«Ad uno stesso codice già presente in Ateco 2007 aggiorn. 2022 (cioè un codice comune tra le due versioni della classificazione) potrebbe corrispondere un contenuto (una attività economica in senso lato) completamente differente in Ateco 2025.» <span class="citation" data-cites="alonzi2025Ateco2025"><a href="#ref-alonzi2025Ateco2025" role="doc-biblioref">[1]</a>, slide 11</span><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>«The NACE Regulation imposes the mandatory use of NACE in the EEA.» <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3, p. 15]</a></span><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>«Such national versions must, however, fit into the structural and hierarchical framework of NACE.» <span class="citation" data-cites="eurostat2026Nace21"><a href="#ref-eurostat2026Nace21" role="doc-biblioref">[3, p. 15]</a></span><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script>
+// Salto interno ai riferimenti [n] e ai rimandi #… indipendente dall'URL della pagina:
+// funziona anche quando l'HTML è aperto in un iframe, in un'anteprima o con un <base> diverso.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute("href").slice(1));
+  var el = id && document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ block: "start" });
+  try { history.replaceState(null, "", "#" + id); } catch (err) {}
+}, true);
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/paolovolterra\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Paolo Volterra</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Ogni sabato gli studi via email: <a href="https://ghibbli863993.substack.com/subscribe">iscriviti a «In parole semplici»</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/paolovolterra/paolovolterra.github.io/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>fatto con ︎♥️ &amp; <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
