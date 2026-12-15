@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Paolo Volterra">
+<meta name="keywords" content="dati di elevato valore, high-value datasets, registro delle imprese, Regolamento (UE) 2023/138, open data, riuso, InfoCamere">
+<meta name="description" content="Che cosa distribuiscono i 30 paesi tenuti al regolamento europeo sui dati di elevato valore e come: undici danno l’intero registro delle imprese in un file aperto, l’Italia lo consegna a pezzi per CAP e settore, con nove campi e un CSV non conforme allo standard.">
+
+<title>I dati delle imprese come dati di elevato valore – Paolo Volterra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fa4f38eef25807c3a4d306831343ef48.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<script data-goatcounter="https://paolovolterra.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="stylesheet" href="../../MCC.css">
+<meta property="og:title" content="I dati delle imprese come dati di elevato valore – Paolo Volterra">
+<meta property="og:description" content="Che cosa distribuiscono i 30 paesi tenuti al regolamento europeo sui dati di elevato valore e come: undici danno l’intero registro delle imprese in un file aperto, l’Italia lo consegna a pezzi per CAP e settore, con nove campi e un CSV non conforme allo standard.">
+<meta property="og:image" content="https://paolovolterra.com/posts/2612_HVDImprese/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
+<meta property="og:site_name" content="Paolo Volterra">
+<meta name="twitter:title" content="I dati delle imprese come dati di elevato valore – Paolo Volterra">
+<meta name="twitter:description" content="Che cosa distribuiscono i 30 paesi tenuti al regolamento europeo sui dati di elevato valore e come: undici danno l’intero registro delle imprese in un file aperto, l’Italia lo consegna a pezzi per CAP e settore, con nove campi e un CSV non conforme allo standard.">
+<meta name="twitter:image" content="https://paolovolterra.com/posts/2612_HVDImprese/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Paolo Volterra</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Studi</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Chi sono</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../posts.xml"> <i class="bi bi-rss" role="img" aria-label="RSS">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/paolovolterra"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/paolo-volterra-08596b6"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://bsky.app/profile/ghibbli.bsky.social"> <i class="bi bi-bluesky" role="img" aria-label="Bluesky">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.instagram.com/in_parole_semplici/"> <i class="bi bi-instagram" role="img" aria-label="Instagram">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://ghibbli863993.substack.com/"> <i class="bi bi-substack" role="img" aria-label="Substack">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Indice</h2>
+   
+  <ul class="collapse">
+  <li><a href="#introduzione" id="toc-introduzione" class="nav-link active" data-scroll-target="#introduzione"><span class="header-section-number">1</span> Introduzione</a></li>
+  <li><a href="#il-metro-che-cosa-chiede-il-regolamento" id="toc-il-metro-che-cosa-chiede-il-regolamento" class="nav-link" data-scroll-target="#il-metro-che-cosa-chiede-il-regolamento"><span class="header-section-number">2</span> Il metro: che cosa chiede il regolamento</a></li>
+  <li><a href="#il-catalogo-europeo-racconta-poco" id="toc-il-catalogo-europeo-racconta-poco" class="nav-link" data-scroll-target="#il-catalogo-europeo-racconta-poco"><span class="header-section-number">3</span> Il catalogo europeo racconta poco</a></li>
+  <li><a href="#che-cosa-si-distribuisce-un-nucleo-comune" id="toc-che-cosa-si-distribuisce-un-nucleo-comune" class="nav-link" data-scroll-target="#che-cosa-si-distribuisce-un-nucleo-comune"><span class="header-section-number">4</span> Che cosa si distribuisce: un nucleo comune</a></li>
+  <li><a href="#oltre-il-minimo-persone-soci-bilanci" id="toc-oltre-il-minimo-persone-soci-bilanci" class="nav-link" data-scroll-target="#oltre-il-minimo-persone-soci-bilanci"><span class="header-section-number">5</span> Oltre il minimo: persone, soci, bilanci</a></li>
+  <li><a href="#come-si-distribuisce-cinque-modelli" id="toc-come-si-distribuisce-cinque-modelli" class="nav-link" data-scroll-target="#come-si-distribuisce-cinque-modelli"><span class="header-section-number">6</span> Come si distribuisce: cinque modelli</a></li>
+  <li><a href="#le-persone-fisiche-scelte-opposte" id="toc-le-persone-fisiche-scelte-opposte" class="nav-link" data-scroll-target="#le-persone-fisiche-scelte-opposte"><span class="header-section-number">7</span> Le persone fisiche: scelte opposte</a></li>
+  <li><a href="#litalia-nel-confronto" id="toc-litalia-nel-confronto" class="nav-link" data-scroll-target="#litalia-nel-confronto"><span class="header-section-number">8</span> L’Italia nel confronto</a>
+  <ul class="collapse">
+  <li><a href="#fuori-dai-cataloghi" id="toc-fuori-dai-cataloghi" class="nav-link" data-scroll-target="#fuori-dai-cataloghi"><span class="header-section-number">8.1</span> Fuori dai cataloghi</a></li>
+  <li><a href="#che-cosa-cè" id="toc-che-cosa-cè" class="nav-link" data-scroll-target="#che-cosa-cè"><span class="header-section-number">8.2</span> Che cosa c’è</a></li>
+  <li><a href="#come-si-ottiene" id="toc-come-si-ottiene" class="nav-link" data-scroll-target="#come-si-ottiene"><span class="header-section-number">8.3</span> Come si ottiene</a></li>
+  <li><a href="#una-scelta-annunciata" id="toc-una-scelta-annunciata" class="nav-link" data-scroll-target="#una-scelta-annunciata"><span class="header-section-number">8.4</span> Una scelta annunciata</a></li>
+  </ul></li>
+  <li><a href="#che-cosa-si-potrebbe-fare-soluzioni-già-adottate" id="toc-che-cosa-si-potrebbe-fare-soluzioni-già-adottate" class="nav-link" data-scroll-target="#che-cosa-si-potrebbe-fare-soluzioni-già-adottate"><span class="header-section-number">9</span> Che cosa si potrebbe fare: soluzioni già adottate</a></li>
+  <li><a href="#limiti-del-confronto" id="toc-limiti-del-confronto" class="nav-link" data-scroll-target="#limiti-del-confronto"><span class="header-section-number">10</span> Limiti del confronto</a></li>
+  <li><a href="#bibliografia" id="toc-bibliografia" class="nav-link" data-scroll-target="#bibliografia">Bibliografia</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/paolovolterra/paolovolterra.github.io/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">I dati delle imprese come dati di elevato valore</h1>
+<p class="subtitle lead">Che cosa distribuiscono i paesi europei e come: un confronto fra 30 registri, con l’Italia</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Imprese</div>
+    <div class="quarto-category">Dati e metodo</div>
+    <div class="quarto-category">Europa e geopolitica</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Che cosa distribuiscono i 30 paesi tenuti al regolamento europeo sui dati di elevato valore e come: undici danno l’intero registro delle imprese in un file aperto, l’Italia lo consegna a pezzi per CAP e settore, con nove campi e un CSV non conforme allo standard.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autore/Autrice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Paolo Volterra <a href="https://orcid.org/0009-0004-2229-7519" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data di Pubblicazione</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">14 dicembre 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Data di modifica</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">15 dicembre 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Sommario</div>
+    <p><strong>Italiano.</strong> Dal 9 giugno 2024 il Regolamento di esecuzione (UE) 2023/138 chiede agli Stati membri e ai paesi dello Spazio economico europeo di rendere riutilizzabili, con licenza aperta, tramite API e download in blocco, i dati di base di ogni impresa registrata. Il documento confronta che cosa i 30 paesi tenuti al regolamento distribuiscono e come, a metà dicembre 2026, leggendo i file e le interfacce dei registri delle imprese. Undici paesi danno l’intero registro in un file aperto senza registrazione (uno, Cipro, letto in una ripubblicazione di terzi), quattro lo danno ridotto, periodico o frammentato, sei solo con chiave, registrazione o contratto, tre solo per singola impresa o a pezzi, e per sei non si è trovato alcun canale aperto con dati per impresa. Nei 17 paesi di cui si sono letti i file, il nucleo minimo (numero, nome, forma giuridica, sede) è quasi ovunque; mancano spesso la data di cessazione e il codice di attività. L’Italia distribuisce nove campi, solo per le società, a pezzi per CAP e settore, con un CSV che non rispetta lo standard e che i lettori comuni non leggono correttamente. Il documento chiude con alcune soluzioni già adottate altrove.</p>
+    <p><strong>English.</strong> Since 9 June 2024, Implementing Regulation (EU) 2023/138 requires Member States and European Economic Area countries to make the basic data of every registered company reusable under an open licence, through APIs and bulk download. This paper compares what the 30 countries bound by the regulation distribute and how, as of mid-December 2026, by reading the files and interfaces of the business registers. Eleven countries publish the whole register as an open file with no registration (one, Cyprus, read in a third-party republication), four publish it reduced, periodic or fragmented, six only with a key, registration or contract, three only company by company or in pieces, and for six no open channel with company-level data was found. In the 17 countries whose files were read, the minimum core (number, name, legal form, address) is almost universal; the date of cessation and the activity code are often missing. Italy distributes nine fields, for companies only, in pieces by postcode and sector, in a CSV file that does not follow the standard and that common readers do not parse correctly. The paper ends with solutions already adopted elsewhere.</p>
+  </div>
+</div>
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Parole chiave</div>
+    <p>dati di elevato valore, high-value datasets, registro delle imprese, Regolamento (UE) 2023/138, open data, riuso, InfoCamere</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="introduzione" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduzione</h1>
+<p>Il registro delle imprese è uno degli archivi pubblici più usati: serve a chi fa credito, a chi studia l’economia dei territori, a chi controlla gli appalti e a chi scrive di imprese. Dal 9 giugno 2024 l’Unione europea lo considera un insieme di «dati di elevato valore» e chiede che i suoi dati di base siano messi a disposizione di tutti, in blocco e con licenza aperta <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a></span>.</p>
+<p>Questo documento guarda come i paesi hanno risposto. Non si ferma ai cataloghi dei dati aperti, che raccontano poco (sezione 2), ma legge i file e le interfacce dei registri: che cosa contengono (sezioni 3 e 4), come si ottengono (sezione 5), come trattano le persone fisiche (sezione 6). La sezione 7 colloca l’Italia nel confronto e la sezione 8 raccoglie le soluzioni già adottate altrove. Le osservazioni sono del 14 e 15 dicembre 2026.</p>
+</section>
+<section id="il-metro-che-cosa-chiede-il-regolamento" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Il metro: che cosa chiede il regolamento</h1>
+<p>Il Regolamento di esecuzione (UE) 2023/138 della Commissione elenca sei categorie di dati di elevato valore; la quinta riguarda le imprese e la proprietà delle imprese. È entrato in vigore il 9 febbraio 2023 e si applica dal 9 giugno 2024, sedici mesi dopo <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a></span>. È un testo «rilevante ai fini del SEE» <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a></span>: oltre ai 27 Stati membri riguarda Norvegia, Islanda e Liechtenstein, in tutto 30 paesi. Richiama inoltre la regola della direttiva sui dati aperti per cui le serie di dati di elevato valore sono messe a disposizione per il riutilizzo «a titolo gratuito» <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a></span>.</p>
+<p>Per ogni impresa registrata, il punto 5.1 dell’allegato chiede otto informazioni di base: la ragione sociale, lo stato dell’impresa (chiusa, cancellata, liquidata, sciolta, attiva o inattiva) con la data di questi eventi, la data di registrazione, l’indirizzo della sede legale, la forma giuridica, il numero di registrazione, lo Stato membro e l’attività, per esempio con il codice NACE. Chiede inoltre i documenti contabili, bilanci compresi.</p>
+<p>Il punto 5.2 fissa le modalità. I dati vanno messi a disposizione senza ritardo dopo ogni aggiornamento, con la licenza Creative Commons BY 4.0 o una licenza equivalente, in un formato aperto leggibile dalle macchine, con una documentazione pubblica e, soprattutto, sia tramite interfacce di programmazione (API) sia con il download in blocco, a livello di singola impresa <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a></span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Per i dati personali il regolamento prevede che la licenza possa avere «condizioni supplementari relative al riutilizzo» <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a></span>: nel testo la protezione delle persone compare come condizione del riuso.</p>
+</section>
+<section id="il-catalogo-europeo-racconta-poco" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Il catalogo europeo racconta poco</h1>
+<p>Il portale europeo data.europa.eu raccoglie i cataloghi nazionali e permette di filtrare i dataset per categoria di elevato valore. A metà dicembre 2026, su circa 1,9 milioni di dataset, 30.561 sono marcati come dati di elevato valore e 178 rientrano nella categoria delle imprese <span class="citation" data-cites="dataeuropaHub2026"><a href="#ref-dataeuropaHub2026" role="doc-biblioref">[2]</a></span>.</p>
+<p>Il numero sopravvaluta i dati dei registri. Dei 178 dataset, solo 50 vengono dai registri delle imprese, di dieci paesi: Lituania (20), Lussemburgo (15), Serbia (3), Danimarca, Francia, Irlanda, Lettonia e Malta (2 ciascuno), Grecia e Svezia (1 ciascuno). Gli altri sono classificati nella categoria ma riguardano altro: i 50 dataset austriaci sono bandi di gara, i 32 spagnoli elenchi regionali e registri di settore <span class="citation" data-cites="dataeuropaHub2026"><a href="#ref-dataeuropaHub2026" role="doc-biblioref">[2]</a></span>. Solo nove Stati membri hanno il proprio registro fra gli editori della categoria; sei non hanno alcun dataset marcato come di elevato valore, in nessuna categoria.</p>
+<p>Anche le schede della Commissione sui registri delle imprese, nel portale europeo della giustizia elettronica, descrivono soprattutto la consultazione e le sue tariffe, diverse da paese a paese: in Irlanda le informazioni di base sono gratuite e il resto a pagamento, in Spagna l’accesso non è gratuito, in Belgio un file di dati aperti è gratuito previa registrazione. Nessuna delle 28 schede cita i dati di elevato valore o il regolamento 2023/138, e alcune sono ferme al 2016 <span class="citation" data-cites="ejustice2026BusinessRegisters"><a href="#ref-ejustice2026BusinessRegisters" role="doc-biblioref">[3]</a></span>.</p>
+<p>L’assenza di un paese dal catalogo europeo, quindi, non dice che il paese non pubblichi il suo registro, e la presenza non dice che lo pubblichi davvero. Per sapere che cosa un paese distribuisce bisogna andare sul sito del registro e leggere i file: è quello che fanno le sezioni seguenti.</p>
+</section>
+<section id="che-cosa-si-distribuisce-un-nucleo-comune" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Che cosa si distribuisce: un nucleo comune</h1>
+<p>Per 17 paesi si sono potuti leggere i file veri o le risposte delle interfacce: i nomi dei campi, le prime righe, a volte l’intero file. Ogni campo è stato ricondotto a un concetto, per esempio «denominazione» o «data di cessazione», così da confrontare registri che usano lingue e nomi diversi. La <a href="#fig-matrice" class="quarto-xref">Figura&nbsp;1</a> mostra quali concetti compaiono nei file di ciascun paese.</p>
+<div id="cell-fig-matrice" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-matrice" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-matrice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-matrice-output-1.png" width="757" height="518" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Concetti presenti nei file dei registri delle imprese, per paese (dicembre 2026). Una casella piena indica che almeno un campo dei file letti esprime quel concetto; i concetti con «(5.1)» sono quelli richiesti dal punto 5.1 dell’allegato del regolamento.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><em>In parole semplici:</em> ogni colonna è un paese e ogni riga un tipo di informazione; il verde dice che il paese la pubblica nei suoi file. Le prime righe, sopra la linea scura, sono le informazioni che il regolamento chiede: quasi tutti i paesi danno le prime quattro, molti meno la data di chiusura e il codice di attività.</p>
+<p>Il nucleo è quasi universale. L’identificativo e la denominazione compaiono in 16 paesi su 17 (mancano solo nei Paesi Bassi), la forma giuridica e la sede in 16 (manca il Lussemburgo, che pubblica i depositi annuali e non l’anagrafica), la data di registrazione o di inizio in 14. Il caso dei Paesi Bassi è il più netto: il loro file in blocco ha 1.942.937 righe, ma solo otto colonne (data di inizio, attività, forma giuridica, regione del codice postale e poche altre), senza ragione sociale, numero di registrazione né indirizzo; le imprese non si possono identificare <span class="citation" data-cites="kvk2026OpenDataset"><a href="#ref-kvk2026OpenDataset" role="doc-biblioref">[4]</a></span>.</p>
+<p>Due informazioni richieste dal regolamento sono molto meno diffuse. La data di cessazione compare in 6 paesi (Cechia, Finlandia, Irlanda, Lettonia, Lituania, Svezia): negli altri si sa che un’impresa è chiusa, ma non da quando. Il codice di attività compare in 7 paesi (Finlandia, Francia, Irlanda, Italia, Norvegia, Paesi Bassi, Romania); altri 5 descrivono l’attività solo a parole, il che rende difficile contare le imprese di un settore.</p>
+</section>
+<section id="oltre-il-minimo-persone-soci-bilanci" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Oltre il minimo: persone, soci, bilanci</h1>
+<p>Alcuni registri distribuiscono molto più di quanto il regolamento chieda. Gli organi di amministrazione e i rappresentanti compaiono in 6 paesi (Cechia, Cipro, Lituania, Norvegia, Polonia, Romania), i soci in 4 (Cechia, Estonia, Lituania, Polonia), i titolari effettivi in 2 (Cechia, Estonia).</p>
+<p>La Cechia pubblica il registro come 9.496 file, divisi per forma giuridica, tribunale e anno; ogni riga di impresa contiene tutte le iscrizioni con la loro data, quindi lo storico di sede, forma, oggetto, organi e soci <span class="citation" data-cites="dataorJustice2026"><a href="#ref-dataorJustice2026" role="doc-biblioref">[5]</a></span>. La Lituania aggiunge gli organi di gestione con il numero di uomini e donne nei consigli, i soci, il capitale, le imprese cancellate con la data e l’elenco delle imprese in ritardo con il deposito del bilancio <span class="citation" data-cites="registrucentras2026JAR"><a href="#ref-registrucentras2026JAR" role="doc-biblioref">[6]</a></span>. La Norvegia distribuisce ogni giorno l’intero registro, 1.181.938 unità in un file di 90 colonne, con addetti, capitale, date di fallimento e di liquidazione, sito e contatti, e in file separati le unità locali e le cariche <span class="citation" data-cites="brreg2026Enhetsregisteret"><a href="#ref-brreg2026Enhetsregisteret" role="doc-biblioref">[7]</a></span>.</p>
+<p>I bilanci sono il punto in cui le differenze sono maggiori. Lituania, Lettonia, Lussemburgo ed Estonia pubblicano le voci di bilancio in forma strutturata, per impresa e per anno <span class="citation" data-cites="registrucentras2026JAR lvUR2026Finance lbr2026AnnualDeposits rik2026Avaandmed"><a href="#ref-registrucentras2026JAR" role="doc-biblioref">[6]</a>, <a href="#ref-lvUR2026Finance" role="doc-biblioref">[8]</a>, <a href="#ref-lbr2026AnnualDeposits" role="doc-biblioref">[9]</a>, <a href="#ref-rik2026Avaandmed" role="doc-biblioref">[10]</a></span>. L’Irlanda pubblica l’elenco dei bilanci depositati, con le date, ma non i numeri <span class="citation" data-cites="cro2026FinancialStatements"><a href="#ref-cro2026FinancialStatements" role="doc-biblioref">[11]</a></span>.</p>
+</section>
+<section id="come-si-distribuisce-cinque-modelli" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Come si distribuisce: cinque modelli</h1>
+<p>Il regolamento chiede API e download in blocco. Nella pratica i 30 paesi si dividono in cinque modelli, riassunti nella <a href="#tbl-modelli" class="quarto-xref">Tabella&nbsp;1</a>: la classificazione è un giudizio dell’autore, fondato sui file letti e sulle risposte dei server al 15 dicembre 2026.</p>
+<div class="cell" data-execution_count="3">
+<div id="tbl-modelli" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modelli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;1: Modelli di distribuzione dei dati dei registri delle imprese nei 30 paesi tenuti al Regolamento (UE) 2023/138, dicembre 2026.
+</figcaption>
+<div aria-describedby="tbl-modelli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 4%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modello</th>
+<th style="text-align: right;">Paesi</th>
+<th style="text-align: left;">Quali</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A. Registro intero in un file aperto, senza registrazione</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">Cipro (ripubblicazione di terzi), Estonia, Finlandia, Francia, Irlanda, Lettonia, Lituania, Malta, Norvegia, Slovenia, Svezia</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B. File aperto ma ridotto, periodico o frammentato</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Cechia, Lussemburgo, Paesi Bassi, Romania</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C. Dati disponibili solo con chiave, registrazione o contratto</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Austria, Belgio, Croazia, Danimarca, Grecia, Islanda (servizio di una società privata)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D. Solo per singola impresa o a pezzi</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Italia, Polonia, Slovacchia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E. Nessun canale aperto con dati per impresa trovato</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Bulgaria, Germania, Liechtenstein, Portogallo, Spagna, Ungheria</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><em>In parole semplici:</em> in undici paesi il registro si scarica per intero senza registrazione (a Cipro attraverso una ripubblicazione di terzi); negli altri bisogna accontentarsi di un file incompleto, registrarsi, firmare un contratto, procedere un’impresa alla volta, oppure non si trova un canale di distribuzione.</p>
+<p><strong>Modello A: il registro intero in un file.</strong> Francia, Irlanda, Svezia, Lettonia, Malta, Lituania, Estonia, Finlandia, Norvegia, Slovenia e Cipro pubblicano tutto il registro in uno o più file scaricabili senza registrazione. La base Sirene dell’Insee si legge per intero anche a distanza: al 1° dicembre 2026 conta 30.397.333 unità legali e 44.706.905 stabilimenti, con indirizzo e coordinate <span class="citation" data-cites="insee2026Sirene"><a href="#ref-insee2026Sirene" role="doc-biblioref">[12]</a></span>. Basta una sola interrogazione del file nazionale per contare le sedi delle imprese di informatica di Lione: sono 11.270 <span class="citation" data-cites="insee2026Sirene"><a href="#ref-insee2026Sirene" role="doc-biblioref">[12]</a></span>. La Finlandia pubblica ogni giorno le sue 467.492 imprese in un unico file con lo storico di nomi, forme e iscrizioni <span class="citation" data-cites="prh2026AvoinData"><a href="#ref-prh2026AvoinData" role="doc-biblioref">[13]</a></span>; l’Estonia ogni giorno 382.676 soggetti con soci, titolari effettivi e bilanci <span class="citation" data-cites="rik2026Avaandmed"><a href="#ref-rik2026Avaandmed" role="doc-biblioref">[10]</a></span>. Il file sloveno è completo ma povero: 295.472 righe con dodici colonne, senza stato, date né attività <span class="citation" data-cites="ajpes2026PRS"><a href="#ref-ajpes2026PRS" role="doc-biblioref">[14]</a></span>. Il registro di Cipro è stato letto in una ripubblicazione di terzi, quella di OpenSanctions, perché il file originale non è stato trovato sul portale nazionale; vi compaiono 577.565 società con numero, nome, forma, data di costituzione e stato, e 1.191.667 cariche <span class="citation" data-cites="opensanctions2026CyCompanies"><a href="#ref-opensanctions2026CyCompanies" role="doc-biblioref">[15]</a></span>.</p>
+<p><strong>Modello B: un file aperto, ma ridotto, periodico o frammentato.</strong> La Cechia divide il registro in 9.496 file <span class="citation" data-cites="dataorJustice2026"><a href="#ref-dataorJustice2026" role="doc-biblioref">[5]</a></span>; i Paesi Bassi tolgono dal file in blocco il nome e il numero delle imprese, lasciati a un’interfaccia con limiti di frequenza <span class="citation" data-cites="kvk2026OpenDataset"><a href="#ref-kvk2026OpenDataset" role="doc-biblioref">[4]</a></span>; la Romania pubblica l’intero registro in sei file, con licenza CC BY 4.0, ma a scadenze periodiche, l’ultima al 3 dicembre 2026 <span class="citation" data-cites="onrc2026DataGovRo"><a href="#ref-onrc2026DataGovRo" role="doc-biblioref">[16]</a></span>; il Lussemburgo pubblica i depositi annuali con le voci di bilancio, non l’anagrafica completa <span class="citation" data-cites="lbr2026AnnualDeposits"><a href="#ref-lbr2026AnnualDeposits" role="doc-biblioref">[9]</a></span>.</p>
+<p><strong>Modello C: dati disponibili con credenziali o contratto.</strong> In Grecia, Danimarca e Croazia le interfacce dei registri rispondono solo con una chiave o un utente <span class="citation" data-cites="gemi2026OpenData cvr2026Distribution sudreg2026Api"><a href="#ref-gemi2026OpenData" role="doc-biblioref">[17]</a>, <a href="#ref-cvr2026Distribution" role="doc-biblioref">[18]</a>, <a href="#ref-sudreg2026Api" role="doc-biblioref">[19]</a></span>. In Islanda l’interfaccia documentata dei registri nazionali è gestita da una società privata e richiede una chiave <span class="citation" data-cites="ja2026Skra"><a href="#ref-ja2026Skra" role="doc-biblioref">[20]</a></span>. In Belgio, secondo la scheda della Commissione, un file di dati aperti è gratuito previa registrazione, e la pagina dei file chiede le credenziali <span class="citation" data-cites="ejustice2026BusinessRegisters kbo2026OpenData"><a href="#ref-ejustice2026BusinessRegisters" role="doc-biblioref">[3]</a>, <a href="#ref-kbo2026OpenData" role="doc-biblioref">[21]</a></span>. In Austria, secondo l’accordo tipo di riuso del Ministero della giustizia nella versione di luglio 2024, i dati dell’allegato 5 sono gratuiti, ma dentro un contratto <span class="citation" data-cites="bmj2024IWGFirmenbuch"><a href="#ref-bmj2024IWGFirmenbuch" role="doc-biblioref">[22]</a></span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> L’accordo vieta la sublicenza e la cessione dei dati grezzi a imprese non collegate, limita l’uso dei dati personali ai fini del registro e affida la fatturazione a centri autorizzati ad aggiungere un compenso per l’interfaccia <span class="citation" data-cites="bmj2024IWGFirmenbuch"><a href="#ref-bmj2024IWGFirmenbuch" role="doc-biblioref">[22]</a></span>.</p>
+<p><strong>Modello D: un’impresa alla volta, o a pezzi.</strong> La Polonia offre un’interfaccia senza chiave che restituisce l’estratto di un’impresa dato il suo numero, più l’elenco giornaliero dei numeri modificati; il registro si ricostruisce solo un’impresa alla volta <span class="citation" data-cites="krs2026Api"><a href="#ref-krs2026Api" role="doc-biblioref">[23]</a></span>. La Slovacchia ha un’interfaccia simile per singola impresa <span class="citation" data-cites="rpo2026Api"><a href="#ref-rpo2026Api" role="doc-biblioref">[24]</a></span>. L’Italia, descritta nella sezione 7, distribuisce a pezzi.</p>
+<p><strong>Modello E: nessun canale aperto trovato.</strong> In Spagna il portale dei registradores pubblica solo statistiche e il bollettino ufficiale riporta gli atti pubblicati, non il registro <span class="citation" data-cites="corpme2026OpenData boe2026BormeApi"><a href="#ref-corpme2026OpenData" role="doc-biblioref">[25]</a>, <a href="#ref-boe2026BormeApi" role="doc-biblioref">[26]</a></span>; in Portogallo i dataset del registro commerciale sono conteggi statistici <span class="citation" data-cites="dadosgovpt2026IRN"><a href="#ref-dadosgovpt2026IRN" role="doc-biblioref">[27]</a></span>; in Germania il catalogo nazionale non contiene il registro <span class="citation" data-cites="govdata2026Handelsregister"><a href="#ref-govdata2026Handelsregister" role="doc-biblioref">[28]</a></span>; il portale bulgaro ha rifiutato la richiesta (errore 403) <span class="citation" data-cites="egovbg2026"><a href="#ref-egovbg2026" role="doc-biblioref">[29]</a></span>. Per Ungheria e Liechtenstein le fonti disponibili descrivono solo la consultazione, gratuita o a pagamento <span class="citation" data-cites="kyckr2026Hungary handelsregisterLi2026"><a href="#ref-kyckr2026Hungary" role="doc-biblioref">[30]</a>, <a href="#ref-handelsregisterLi2026" role="doc-biblioref">[31]</a></span>. Che non si sia trovato un canale non prova che non esista: è l’esito della ricerca a quella data.</p>
+</section>
+<section id="le-persone-fisiche-scelte-opposte" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Le persone fisiche: scelte opposte</h1>
+<p>La protezione dei dati personali è l’argomento più usato per limitare la distribuzione dei registri. I paesi europei la applicano in modi opposti.</p>
+<p>La Francia include gli imprenditori individuali, con nome e cognome: 7,9 milioni attivi e 9,3 milioni cessati. Chi non vuole comparire può chiedere una diffusione parziale, che riguarda il 10,6% delle unità, quasi tutte persone fisiche <span class="citation" data-cites="insee2026Sirene"><a href="#ref-insee2026Sirene" role="doc-biblioref">[12]</a></span>. L’Estonia pubblica nome e cognome dei soci e dei titolari effettivi; al posto del codice personale dà un codice derivato (un hash), che evita di diffondere il codice ma non rende anonima la persona, e i file hanno anche un campo per la data di nascita <span class="citation" data-cites="rik2026Avaandmed"><a href="#ref-rik2026Avaandmed" role="doc-biblioref">[10]</a></span>. Norvegia, Cechia e Romania danno nome e data di nascita di dirigenti, membri degli organi o rappresentanti legali <span class="citation" data-cites="brreg2026Enhetsregisteret dataorJustice2026 onrc2026DataGovRo"><a href="#ref-dataorJustice2026" role="doc-biblioref">[5]</a>, <a href="#ref-brreg2026Enhetsregisteret" role="doc-biblioref">[7]</a>, <a href="#ref-onrc2026DataGovRo" role="doc-biblioref">[16]</a></span>. All’estremo opposto, i Paesi Bassi tolgono dal file in blocco anche la ragione sociale delle società <span class="citation" data-cites="kvk2026OpenDataset"><a href="#ref-kvk2026OpenDataset" role="doc-biblioref">[4]</a></span>.</p>
+<p>Il regolamento consente condizioni supplementari per il riuso dei dati personali <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a></span>. L’esempio francese mostra una tutela delle persone costruita dentro il download in blocco: l’interessato può opporsi e i suoi dati escono in forma ridotta, senza che il paese rinunci al file completo <span class="citation" data-cites="insee2026Sirene"><a href="#ref-insee2026Sirene" role="doc-biblioref">[12]</a></span>.</p>
+</section>
+<section id="litalia-nel-confronto" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> L’Italia nel confronto</h1>
+<section id="fuori-dai-cataloghi" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="fuori-dai-cataloghi"><span class="header-section-number">8.1</span> Fuori dai cataloghi</h2>
+<p>Sul catalogo nazionale dati.gov.it, a metà dicembre 2026, nessun dataset è classificato nella categoria di elevato valore delle imprese; i 721 dataset con una categoria di elevato valore riguardano soprattutto dati geografici, ambiente e statistiche <span class="citation" data-cites="datigovitCkan2026"><a href="#ref-datigovitCkan2026" role="doc-biblioref">[32]</a></span>. Il portale dei dati di elevato valore sulle imprese, gestito da InfoCamere, non compare nel catalogo nazionale e quindi nemmeno in quello europeo <span class="citation" data-cites="datigovitCkan2026 dataeuropaHub2026"><a href="#ref-dataeuropaHub2026" role="doc-biblioref">[2]</a>, <a href="#ref-datigovitCkan2026" role="doc-biblioref">[32]</a></span>. L’Italia arriva sul portale europeo solo con statistiche aggregate sulle imprese, non con dati per singola impresa <span class="citation" data-cites="dataeuropaHub2026"><a href="#ref-dataeuropaHub2026" role="doc-biblioref">[2]</a></span>.</p>
+</section>
+<section id="che-cosa-cè" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="che-cosa-cè"><span class="header-section-number">8.2</span> Che cosa c’è</h2>
+<p>Il portale distribuisce nove campi: ragione sociale, forma giuridica, codice fiscale, stato di attività, data di registrazione, indirizzo della sede legale, codice NACE, data di aggiornamento e data di erogazione <span class="citation" data-cites="infocamere2026Istruzioni infocamere2026Export"><a href="#ref-infocamere2026Istruzioni" role="doc-biblioref">[33]</a>, <a href="#ref-infocamere2026Export" role="doc-biblioref">[34]</a></span>. Copre solo le società di capitali e di persone: le imprese individuali sono escluse <span class="citation" data-cites="infocamere2026Istruzioni"><a href="#ref-infocamere2026Istruzioni" role="doc-biblioref">[33]</a></span>.</p>
+<p>Rispetto al punto 5.1 del regolamento mancano la data degli eventi di stato, quindi la data di cancellazione o di liquidazione, e lo Stato membro. In un file scaricato dal portale per Pomezia e per la divisione della costruzione di edifici, lo stato ha solo due valori, «Registrata» e «Cancellata», senza data; sei società che hanno «in liquidazione» nella ragione sociale risultano «Registrata» <span class="citation" data-cites="infocamere2026Export"><a href="#ref-infocamere2026Export" role="doc-biblioref">[34]</a></span>. I documenti contabili e i bilanci sono, nel giudizio della stessa AgID, «non ancora disponibili» <span class="citation" data-cites="agid2026VademecumHVD"><a href="#ref-agid2026VademecumHVD" role="doc-biblioref">[35]</a></span>. Mancano anche le informazioni che altri paesi aggiungono oltre il minimo: organi, soci, titolari effettivi, capitale, addetti, unità locali.</p>
+</section>
+<section id="come-si-ottiene" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="come-si-ottiene"><span class="header-section-number">8.3</span> Come si ottiene</h2>
+<p>Il download in blocco richiede il CAP, almeno le prime tre cifre, e in alternativa il codice di attività o la forma giuridica <span class="citation" data-cites="infocamere2026Istruzioni"><a href="#ref-infocamere2026Istruzioni" role="doc-biblioref">[33]</a></span>. Ogni richiesta è protetta da un controllo CAPTCHA <span class="citation" data-cites="infocamere2026Portale"><a href="#ref-infocamere2026Portale" role="doc-biblioref">[36]</a></span> e i servizi funzionano solo nei giorni feriali, dalle 8 alle 18 <span class="citation" data-cites="infocamere2026Istruzioni"><a href="#ref-infocamere2026Istruzioni" role="doc-biblioref">[33]</a></span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Le API documentate fanno solo ricerche puntuali: per codice fiscale, oppure per ragione sociale, codice di attività e CAP insieme, con un token ricevuto per posta elettronica <span class="citation" data-cites="infocamere2026Istruzioni"><a href="#ref-infocamere2026Istruzioni" role="doc-biblioref">[33]</a></span>.</p>
+<p>Con queste regole, l’intero archivio delle società si ricompone solo a pezzi. Combinando i 205 prefissi CAP a tre cifre con i sei tipi di società indicati nel manuale servono almeno 1.230 richieste, ciascuna con il suo CAPTCHA; procedendo per divisione di attività le richieste salgono fino a 18.040, una per ognuna delle 88 divisioni della classificazione NACE <span class="citation" data-cites="geonamesIT2026 eurostatNaceR2 infocamere2026Istruzioni"><a href="#ref-infocamere2026Istruzioni" role="doc-biblioref">[33]</a>, <a href="#ref-geonamesIT2026" role="doc-biblioref">[37]</a>, <a href="#ref-eurostatNaceR2" role="doc-biblioref">[38]</a></span>. Il calcolo è dell’autore e dà un ordine di grandezza: il numero di forme giuridiche del menu del portale potrebbe essere più alto. L’AgID, nel suo Vademecum del 2026, giudica questi criteri non coerenti con il regolamento <span class="citation" data-cites="agid2026VademecumHVD"><a href="#ref-agid2026VademecumHVD" role="doc-biblioref">[35]</a></span>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>Il file ottenuto, inoltre, non è un CSV valido. I valori sono separati da virgole, ma senza virgolette: quando la ragione sociale o l’indirizzo contengono una virgola, la riga ha un campo in più. Nel file di Pomezia, 160 imprese, tre righe hanno 10 o 11 campi invece di 9 e cinque ragioni sociali contengono le virgolette; un lettore CSV conforme allo standard, come quello della libreria di Python, fonde 52 righe e restituisce 109 imprese invece di 160, mentre altri lettori si fermano con un errore o scartano le righe con campi in più <span class="citation" data-cites="infocamere2026Export"><a href="#ref-infocamere2026Export" role="doc-biblioref">[34]</a></span>.</p>
+</section>
+<section id="una-scelta-annunciata" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="una-scelta-annunciata"><span class="header-section-number">8.4</span> Una scelta annunciata</h2>
+<p>Questi limiti non sono un difetto tecnico emerso dopo. Nel dicembre 2023 la guida operativa dell’AgID annunciava per le imprese parametri di ricerca disegnati per contenere i volumi di estrazione e un controllo dei volumi giornalieri di ciascun utente, motivati con la protezione dei dati personali e con la capacità dei sistemi <span class="citation" data-cites="agid2023GuidaHVD"><a href="#ref-agid2023GuidaHVD" role="doc-biblioref">[39]</a></span>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> La stessa guida rinviava a versioni successive le indicazioni sui documenti e sui conti aziendali <span class="citation" data-cites="agid2023GuidaHVD"><a href="#ref-agid2023GuidaHVD" role="doc-biblioref">[39]</a></span>.</p>
+<p>Le statistiche di elevato valore sono invece servite meglio: l’Istat pubblica una parte delle serie con interfacce standard (SDMX), ma nessuna riguarda le imprese <span class="citation" data-cites="istatHVD2025"><a href="#ref-istatHVD2025" role="doc-biblioref">[40]</a></span>.</p>
+</section>
+</section>
+<section id="che-cosa-si-potrebbe-fare-soluzioni-già-adottate" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Che cosa si potrebbe fare: soluzioni già adottate</h1>
+<p>Il confronto suggerisce interventi concreti, ciascuno già in uso in almeno un paese europeo.</p>
+<ul>
+<li><p><strong>Un file unico dell’intero registro</strong>, come in Norvegia, Finlandia ed Estonia, che lo aggiornano ogni giorno, e in Irlanda e Svezia, al posto dei pezzi per CAP e settore <span class="citation" data-cites="brreg2026Enhetsregisteret prh2026AvoinData rik2026Avaandmed cro2026Companies bolagsverket2026Bulk"><a href="#ref-brreg2026Enhetsregisteret" role="doc-biblioref">[7]</a>, <a href="#ref-rik2026Avaandmed" role="doc-biblioref">[10]</a>, <a href="#ref-prh2026AvoinData" role="doc-biblioref">[13]</a>, <a href="#ref-cro2026Companies" role="doc-biblioref">[41]</a>, <a href="#ref-bolagsverket2026Bulk" role="doc-biblioref">[42]</a></span>.</p></li>
+<li><p><strong>La data della cessazione</strong>, come in Svezia, Irlanda, Lettonia e Lituania, così che si possa sapere da quando un’impresa non esiste più, e il suo motivo, come in Svezia <span class="citation" data-cites="bolagsverket2026Bulk cro2026Companies lvUR2026Register registrucentras2026JAR"><a href="#ref-registrucentras2026JAR" role="doc-biblioref">[6]</a>, <a href="#ref-cro2026Companies" role="doc-biblioref">[41]</a>, <a href="#ref-bolagsverket2026Bulk" role="doc-biblioref">[42]</a>, <a href="#ref-lvUR2026Register" role="doc-biblioref">[43]</a></span>.</p></li>
+<li><p><strong>Lo storico delle iscrizioni, con le date</strong>, come in Cechia e Finlandia, e le date delle procedure (fallimento, liquidazione), come in Norvegia <span class="citation" data-cites="dataorJustice2026 prh2026AvoinData brreg2026Enhetsregisteret"><a href="#ref-dataorJustice2026" role="doc-biblioref">[5]</a>, <a href="#ref-brreg2026Enhetsregisteret" role="doc-biblioref">[7]</a>, <a href="#ref-prh2026AvoinData" role="doc-biblioref">[13]</a></span>.</p></li>
+<li><p><strong>Il codice ufficiale del comune accanto all’indirizzo</strong>, come in Estonia, Lettonia e Norvegia; in Italia sarebbe il codice Istat <span class="citation" data-cites="rik2026Avaandmed lvUR2026Register brreg2026Enhetsregisteret"><a href="#ref-brreg2026Enhetsregisteret" role="doc-biblioref">[7]</a>, <a href="#ref-rik2026Avaandmed" role="doc-biblioref">[10]</a>, <a href="#ref-lvUR2026Register" role="doc-biblioref">[43]</a></span>.</p></li>
+<li><p><strong>Le unità locali in un file a parte</strong>, come in Norvegia e in Francia <span class="citation" data-cites="brreg2026Enhetsregisteret insee2026Sirene"><a href="#ref-brreg2026Enhetsregisteret" role="doc-biblioref">[7]</a>, <a href="#ref-insee2026Sirene" role="doc-biblioref">[12]</a></span>.</p></li>
+<li><p><strong>Le imprese individuali, con una tutela delle persone dentro il file</strong>, come la diffusione ridotta su richiesta dell’interessato in Francia <span class="citation" data-cites="insee2026Sirene"><a href="#ref-insee2026Sirene" role="doc-biblioref">[12]</a></span>.</p></li>
+<li><p><strong>Le voci di bilancio in forma strutturata</strong>, come in Lituania, Lettonia ed Estonia <span class="citation" data-cites="registrucentras2026JAR lvUR2026Finance rik2026Avaandmed"><a href="#ref-registrucentras2026JAR" role="doc-biblioref">[6]</a>, <a href="#ref-lvUR2026Finance" role="doc-biblioref">[8]</a>, <a href="#ref-rik2026Avaandmed" role="doc-biblioref">[10]</a></span>.</p></li>
+<li><p><strong>Un CSV conforme allo standard</strong>, con i campi tra virgolette quando contengono separatori, e la registrazione del dataset nei cataloghi nazionale ed europeo.</p></li>
+</ul>
+</section>
+<section id="limiti-del-confronto" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Limiti del confronto</h1>
+<p>Le osservazioni sono del 14 e 15 dicembre 2026 e possono cambiare in fretta. La classificazione dei 30 paesi nei cinque modelli e l’assegnazione dei campi ai concetti della <a href="#fig-matrice" class="quarto-xref">Figura&nbsp;1</a> sono giudizi dell’autore, fondati sui file letti e sulle risposte dei registri. La matrice dice se un’informazione compare nei file letti, non se il paese la pubblica in altri file. Per Cipro i dati sono stati letti in una ripubblicazione di terzi; per Ungheria e Liechtenstein l’assenza di un canale aperto si basa su fonti secondarie; per l’Islanda la classificazione si basa sul servizio di una società privata, non su un canale del registro; per l’Austria non è stato verificato se l’accordo del 2024 sia ancora quello in uso. Per i paesi che richiedono chiavi o contratti non si sono ottenute le credenziali, quindi il contenuto dei loro dati non entra nella matrice.</p>
+<hr>
+<p><strong>Nota metodologica</strong></p>
+<p>Questo documento nasce dall’interazione di tre componenti. L’autore definisce le domande, esercita il giudizio critico e assume la responsabilità scientifica ed editoriale del risultato. Strumenti di intelligenza artificiale generativa sono impiegati a supporto della ricerca bibliografica, della lettura, della sintesi, della riorganizzazione argomentativa e della revisione del testo. Un’infrastruttura open source sviluppata dall’autore automatizza il reperimento, l’armonizzazione e il controllo dei dati dalle fonti statistiche ufficiali, e mantiene l’elaborazione documentata e riproducibile.</p>
+<p>Le fonti sono pubblicamente accessibili e citate con la loro denominazione ufficiale; l’analisi è pertanto integralmente auditabile e replicabile da terzi a partire da esse. Le tabelle e i grafici sono elaborazioni dell’autore: calcoli, aggregazioni, trasformazioni e scelte di rappresentazione sono attribuibili all’autore e non agli enti produttori dei dati.</p>
+<p>La responsabilità per le fonti utilizzate, le analisi condotte, le elaborazioni effettuate, le interpretazioni proposte e le conclusioni formulate resta interamente in capo all’autore. L’intelligenza artificiale è stata impiegata come ambiente di supporto cognitivo ed editoriale, non come fonte primaria, autore autonomo o sostituto del giudizio critico.</p>
+</section>
+<section id="bibliografia" class="level1 unnumbered">
+<h1 class="unnumbered">Bibliografia</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-ue2023Reg138" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Commissione europea, <span>«Regolamento di esecuzione (UE) 2023/138 della Commissione del 21 dicembre 2022 che stabilisce un elenco di specifiche serie di dati di elevato valore e le relative modalità di pubblicazione e riutilizzo»</span>. Gazzetta ufficiale dell’Unione europea L 19 del 20.1.2023, pp. 43 ss., 2023. Disponibile su: <a href="https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/ita">https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/ita</a></div>
+</div>
+<div id="ref-dataeuropaHub2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Ufficio delle pubblicazioni dell’Unione europea, <span>«data.europa.eu, portale europeo dei dati: catalogo dei dataset di elevato valore»</span>. 2026. Disponibile su: <a href="https://data.europa.eu/api/hub/search/search">https://data.europa.eu/api/hub/search/search</a></div>
+</div>
+<div id="ref-ejustice2026BusinessRegisters" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">European Commission, <span>«Business registers in EU countries»</span>. European e-Justice Portal, 2026. Disponibile su: <a href="https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-eu-countries_en">https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-eu-countries_en</a></div>
+</div>
+<div id="ref-kvk2026OpenDataset" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Kamer van Koophandel, <span>«KVK Handelsregister Open Dataset Basis Bedrijfsgegevens»</span>. 2026. Disponibile su: <a href="https://www.kvk.nl/producten-bestellen/kvk-handelsregister-open-data-set/">https://www.kvk.nl/producten-bestellen/kvk-handelsregister-open-data-set/</a></div>
+</div>
+<div id="ref-dataorJustice2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Ministerstvo spravedlnosti ČR, <span>«Veřejný rejstřík a Sbírka listin: otevřená data»</span>. 2026. Disponibile su: <a href="https://dataor.justice.cz/">https://dataor.justice.cz/</a></div>
+</div>
+<div id="ref-registrucentras2026JAR" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Valstybės įmonė Registrų centras, <span>«Juridinių asmenų registras: atviri duomenys (JAR_IREGISTRUOTI, JAR_ISREGISTRUOTI, JAR_VALDYMAS, JAR_FA_RODIKLIAI, JADIS)»</span>. 2026. Disponibile su: <a href="https://www.registrucentras.lt/aduomenys/">https://www.registrucentras.lt/aduomenys/</a></div>
+</div>
+<div id="ref-brreg2026Enhetsregisteret" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Brønnøysundregistrene, <span>«Enhetsregisteret: åpne data (API, totalbestand)»</span>. 2026. Disponibile su: <a href="https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html">https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html</a></div>
+</div>
+<div id="ref-lvUR2026Finance" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">Latvijas Republikas Uzņēmumu reģistrs, <span>«Financial data of the annual accounts (financial_statements, balance_sheets, income_statements, cash_flow)»</span>. 2026. Disponibile su: <a href="https://data.gov.lv/dati/dataset/8d31b878-536a-44aa-a013-8bc6b669d477">https://data.gov.lv/dati/dataset/8d31b878-536a-44aa-a013-8bc6b669d477</a></div>
+</div>
+<div id="ref-lbr2026AnnualDeposits" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">Luxembourg Business Registers, <span>«HVD - Annex 5 Companies and Company Ownership - Annual deposits 2012-2026»</span>. 2026. Disponibile su: <a href="https://hvdapi.data.public.lu/nonspatial/hvd_annualdeposits2025">https://hvdapi.data.public.lu/nonspatial/hvd_annualdeposits2025</a></div>
+</div>
+<div id="ref-rik2026Avaandmed" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">Registrite ja Infosüsteemide Keskus, <span>«e-Business Register open data»</span>. 2026. Disponibile su: <a href="https://avaandmed.ariregister.rik.ee/en/downloading-open-data">https://avaandmed.ariregister.rik.ee/en/downloading-open-data</a></div>
+</div>
+<div id="ref-cro2026FinancialStatements" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">Companies Registration Office (Ireland), <span>«Financial Statements (financial_statements.csv, 2023, 2024)»</span>. 2026. Disponibile su: <a href="https://opendata.cro.ie/dataset/99e64d94-0a2f-4cd1-b237-7164bec1426e">https://opendata.cro.ie/dataset/99e64d94-0a2f-4cd1-b237-7164bec1426e</a></div>
+</div>
+<div id="ref-insee2026Sirene" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">Insee, <span>«Base Sirene des entreprises et de leurs établissements (SIREN, SIRET): StockUniteLegale e StockEtablissement, formato Parquet, 1er décembre 2026»</span>. 2026. Disponibile su: <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret">https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret</a></div>
+</div>
+<div id="ref-prh2026AvoinData" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">Patentti- ja rekisterihallitus, <span>«PRH open data: YTJ API v3, all companies»</span>. 2026. Disponibile su: <a href="https://avoindata.prh.fi/opendata-ytj-api/v3/all_companies">https://avoindata.prh.fi/opendata-ytj-api/v3/all_companies</a></div>
+</div>
+<div id="ref-ajpes2026PRS" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">AJPES, <span>«Poslovni register Slovenije»</span>. 2026. Disponibile su: <a href="https://podatki.gov.si/dataset/poslovni-register-slovenije">https://podatki.gov.si/dataset/poslovni-register-slovenije</a></div>
+</div>
+<div id="ref-opensanctions2026CyCompanies" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">OpenSanctions, <span>«Cyprus Companies and Corporate Officers»</span>. 2026. Disponibile su: <a href="https://www.opensanctions.org/datasets/cy_companies">https://www.opensanctions.org/datasets/cy_companies</a></div>
+</div>
+<div id="ref-onrc2026DataGovRo" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">Oficiul Național al Registrului Comerțului, <span>«Firme înregistrate la Registrul Comerțului până la data de 03.12.2026»</span>. 2026. Disponibile su: <a href="https://data.gov.ro/organization/onrc">https://data.gov.ro/organization/onrc</a></div>
+</div>
+<div id="ref-gemi2026OpenData" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">Γ.Ε.ΜΗ., <span>«GEMI Open Data API»</span>. 2026. Disponibile su: <a href="https://opendata-api.businessportal.gr/opendata/docs/">https://opendata-api.businessportal.gr/opendata/docs/</a></div>
+</div>
+<div id="ref-cvr2026Distribution" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div><div class="csl-right-inline">Erhvervsstyrelsen, <span>«CVR: system-til-system adgang (Elasticsearch)»</span>. 2026. Disponibile su: <a href="https://erhvervsstyrelsen.dk/kom-godt-igang-med-elasticSearch">https://erhvervsstyrelsen.dk/kom-godt-igang-med-elasticSearch</a></div>
+</div>
+<div id="ref-sudreg2026Api" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div><div class="csl-right-inline">Ministarstvo pravosuđa, uprave i digitalne transformacije, <span>«Sudski registar – API»</span>. 2026. Disponibile su: <a href="https://sudreg-data.gov.hr/">https://sudreg-data.gov.hr/</a></div>
+</div>
+<div id="ref-ja2026Skra" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div><div class="csl-right-inline">Já hf., <span>«National registers API (skrá v1)»</span>. 2026. Disponibile su: <a href="https://gagnatorg.ja.is/docs/skra/v1/">https://gagnatorg.ja.is/docs/skra/v1/</a></div>
+</div>
+<div id="ref-kbo2026OpenData" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div><div class="csl-right-inline">FOD Economie, <span>«KBO/BCE Open Data»</span>. 2026. Disponibile su: <a href="https://kbopub.economie.fgov.be/kbo-open-data">https://kbopub.economie.fgov.be/kbo-open-data</a></div>
+</div>
+<div id="ref-bmj2024IWGFirmenbuch" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[22] </div><div class="csl-right-inline">Bundesministerium für Justiz, <span>«IWG-Vereinbarung Firmenbuch, Stand Juli 2024»</span>. 2024. Disponibile su: <a href="https://bmj.gv.at/dam/jcr:9dbdf2de-70d6-46b9-b5c1-c5e1e4e15ce6/iwg-vereinbarung_firmenbuch_Stand%20Juli%202024.pdf">https://bmj.gv.at/dam/jcr:9dbdf2de-70d6-46b9-b5c1-c5e1e4e15ce6/iwg-vereinbarung_firmenbuch_Stand%20Juli%202024.pdf</a></div>
+</div>
+<div id="ref-krs2026Api" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[23] </div><div class="csl-right-inline">Ministerstwo Sprawiedliwości, <span>«API Krajowego Rejestru Sądowego»</span>. 2026. Disponibile su: <a href="https://api-krs.ms.gov.pl/">https://api-krs.ms.gov.pl/</a></div>
+</div>
+<div id="ref-rpo2026Api" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[24] </div><div class="csl-right-inline">Štatistický úrad SR, <span>«Register právnických osôb – API»</span>. 2026. Disponibile su: <a href="https://api.statistics.sk/rpo/v1/">https://api.statistics.sk/rpo/v1/</a></div>
+</div>
+<div id="ref-corpme2026OpenData" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[25] </div><div class="csl-right-inline">Colegio de Registradores, <span>«OpenData – Corpme»</span>. 2026. Disponibile su: <a href="https://opendata.registradores.org/">https://opendata.registradores.org/</a></div>
+</div>
+<div id="ref-boe2026BormeApi" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[26] </div><div class="csl-right-inline">Agencia Estatal Boletín Oficial del Estado, <span>«API de datos abiertos del BORME»</span>. 2026. Disponibile su: <a href="https://www.boe.es/datosabiertos/api/borme/sumario/20261214">https://www.boe.es/datosabiertos/api/borme/sumario/20261214</a></div>
+</div>
+<div id="ref-dadosgovpt2026IRN" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[27] </div><div class="csl-right-inline">Instituto dos Registos e do Notariado, <span>«Registo Comercial Online; Ficheiro Central de Pessoas Coletivas»</span>. 2026. Disponibile su: <a href="https://dados.gov.pt/en/datasets/rco/">https://dados.gov.pt/en/datasets/rco/</a></div>
+</div>
+<div id="ref-govdata2026Handelsregister" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[28] </div><div class="csl-right-inline">GovData, <span>«GovData, catalogo nazionale dei dati aperti»</span>. 2026. Disponibile su: <a href="https://www.govdata.de/">https://www.govdata.de/</a></div>
+</div>
+<div id="ref-egovbg2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[29] </div><div class="csl-right-inline">Министерство на електронното управление, <span>«Портал за отворени данни data.egov.bg»</span>. 2026. Disponibile su: <a href="https://data.egov.bg/">https://data.egov.bg/</a></div>
+</div>
+<div id="ref-kyckr2026Hungary" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[30] </div><div class="csl-right-inline">Kyckr, <span>«Hungary’s Company Registry (2026 Update)»</span>. 2026. Disponibile su: <a href="https://www.kyckr.com/blog/hungary-company-register-search">https://www.kyckr.com/blog/hungary-company-register-search</a></div>
+</div>
+<div id="ref-handelsregisterLi2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[31] </div><div class="csl-right-inline">Amt für Justiz, Fürstentum Liechtenstein, <span>«Handelsregister, Firmenindex»</span>. 2026. Disponibile su: <a href="https://www.handelsregister.li/">https://www.handelsregister.li/</a></div>
+</div>
+<div id="ref-datigovitCkan2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[32] </div><div class="csl-right-inline">AgID, <span>«dati.gov.it, catalogo nazionale dei dati aperti»</span>. 2026. Disponibile su: <a href="https://www.dati.gov.it/opendata/api/3/action/package_search">https://www.dati.gov.it/opendata/api/3/action/package_search</a></div>
+</div>
+<div id="ref-infocamere2026Istruzioni" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[33] </div><div class="csl-right-inline">InfoCamere, <em>Informazioni del settore pubblico. Istruzioni di utilizzo</em>, Versione 2, 22/10/2026. 2026. Disponibile su: <a href="https://hvdataset.infocamere.it/assets/documents/Istruzioni_di_utilizzo.pdf">https://hvdataset.infocamere.it/assets/documents/Istruzioni_di_utilizzo.pdf</a></div>
+</div>
+<div id="ref-infocamere2026Export" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[34] </div><div class="csl-right-inline">InfoCamere e Unioncamere, <span>«Portale dei dati di elevato valore sulle imprese: download a blocchi»</span>. 2026. Disponibile su: <a href="https://hvdataset.infocamere.it/#/research">https://hvdataset.infocamere.it/#/research</a></div>
+</div>
+<div id="ref-agid2026VademecumHVD" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[35] </div><div class="csl-right-inline">AgID, <span>«Vademecum sull’importanza dei dati di elevato valore in ottica di governo aperto»</span>, Agenzia per l’Italia Digitale, Italia Open Gov, 2026. Disponibile su: <a href="https://open.gov.it/sites/default/files/media/documents/2026-07/Vademecum%20sull%E2%80%99importanza%20dei%20dati%20di%20elevato%20valore%20in%20ottica%20di%20governo%20aperto%20-%20AgID%20%28%20Versione%201.4%29_1.pdf">https://open.gov.it/sites/default/files/media/documents/2026-07/Vademecum%20sull%E2%80%99importanza%20dei%20dati%20di%20elevato%20valore%20in%20ottica%20di%20governo%20aperto%20-%20AgID%20%28%20Versione%201.4%29_1.pdf</a></div>
+</div>
+<div id="ref-infocamere2026Portale" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[36] </div><div class="csl-right-inline">InfoCamere, <span>«Portale dei dati di elevato valore sulle imprese (hvdataset)»</span>. 2026. Disponibile su: <a href="https://hvdataset.infocamere.it/">https://hvdataset.infocamere.it/</a></div>
+</div>
+<div id="ref-geonamesIT2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[37] </div><div class="csl-right-inline">GeoNames, <span>«GeoNames Postal Code dataset, Italia (IT.zip)»</span>. 2026. Disponibile su: <a href="https://download.geonames.org/export/zip/IT.zip">https://download.geonames.org/export/zip/IT.zip</a></div>
+</div>
+<div id="ref-eurostatNaceR2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[38] </div><div class="csl-right-inline">Eurostat, <span>«Codelist NACE_R2 (API SDMX 2.1)»</span>. 2026. Disponibile su: <a href="https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/codelist/ESTAT/NACE_R2/latest?format=TSV">https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/codelist/ESTAT/NACE_R2/latest?format=TSV</a></div>
+</div>
+<div id="ref-agid2023GuidaHVD" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[39] </div><div class="csl-right-inline">AgID, <span>«Guida operativa sulle serie di dati di elevato valore. Documento di orientamento per l’attuazione del Regolamento di esecuzione (UE) 2023/138 e delle Linee Guida per l’apertura dei dati e il riutilizzo dell’informazione del settore pubblico»</span>, Agenzia per l’Italia Digitale, dic. 2023. Disponibile su: <a href="https://www.agid.gov.it/sites/default/files/repository_files/guida_operativa_hvd_-_ver._1.0.pdf">https://www.agid.gov.it/sites/default/files/repository_files/guida_operativa_hvd_-_ver._1.0.pdf</a></div>
+</div>
+<div id="ref-istatHVD2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[40] </div><div class="csl-right-inline">Istat, <span>«High value datasets»</span>. 2025. Disponibile su: <a href="https://www.istat.it/dati/open-data/high-value-datasets/">https://www.istat.it/dati/open-data/high-value-datasets/</a></div>
+</div>
+<div id="ref-cro2026Companies" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[41] </div><div class="csl-right-inline">Companies Registration Office (Ireland), <span>«Company Records (companies.csv.zip)»</span>. 2026. Disponibile su: <a href="https://opendata.cro.ie/dataset/bf6f837d-0946-4c14-9a99-82cd6980c121">https://opendata.cro.ie/dataset/bf6f837d-0946-4c14-9a99-82cd6980c121</a></div>
+</div>
+<div id="ref-bolagsverket2026Bulk" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[42] </div><div class="csl-right-inline">Bolagsverket, <span>«Värdefulla datamängder: bolagsverket_bulkfil.zip»</span>. 2026. Disponibile su: <a href="https://vardefulla-datamangder.bolagsverket.se/bolagsverket/bolagsverket_bulkfil.zip">https://vardefulla-datamangder.bolagsverket.se/bolagsverket/bolagsverket_bulkfil.zip</a></div>
+</div>
+<div id="ref-lvUR2026Register" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[43] </div><div class="csl-right-inline">Latvijas Republikas Uzņēmumu reģistrs, <span>«Register of Enterprises (register.csv)»</span>. 2026. Disponibile su: <a href="https://data.gov.lv/dati/dataset/4de9697f-850b-45ec-8bba-61fa09ce932f">https://data.gov.lv/dati/dataset/4de9697f-850b-45ec-8bba-61fa09ce932f</a></div>
+</div>
+</div>
+
+
+</section>
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Torna in cima</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Note</h2>
+
+<ol>
+<li id="fn1"><p>«tramite API e download in blocco.» <span class="citation" data-cites="ue2023Reg138"><a href="#ref-ue2023Reg138" role="doc-biblioref">[1]</a>, allegato, punto 5.2, lettera a)</span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>«Die in der Durchführungsverordnung (EU) 2023/138 der Kommission unter Anhang 5. (UNTERNEHMEN UND EIGENTÜMERSCHAFT VON UNTERNEHMEN) genannten Datensätze werden kostenlos abgegeben.» <span class="citation" data-cites="bmj2024IWGFirmenbuch"><a href="#ref-bmj2024IWGFirmenbuch" role="doc-biblioref">[22, p. 2]</a></span><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>«La disponibilità dei servizi di estrazione dei dati è assicurata dal lunedì al venerdì, dalle ore 8 alle 18.» <span class="citation" data-cites="infocamere2026Istruzioni"><a href="#ref-infocamere2026Istruzioni" role="doc-biblioref">[33, p. 4]</a></span><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>«Sia le API che l’operazione di download sono subordinati all’impostazione di criteri molto limitanti che non consentono la disponibilità dei dati coerentemente a quanto indicato nella direttiva Open Data e nel Regolamento HVD» <span class="citation" data-cites="agid2026VademecumHVD"><a href="#ref-agid2026VademecumHVD" role="doc-biblioref">[35, p. 16]</a></span><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>«definendo un set di parametri di ricerca opportunamente disegnato al fine di gestire i potenziali volumi di estrazione specialmente in modalità “download in blocco”» <span class="citation" data-cites="agid2023GuidaHVD"><a href="#ref-agid2023GuidaHVD" role="doc-biblioref">[39, p. 137]</a></span><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script>
+// Salto interno ai riferimenti [n] e ai rimandi #… indipendente dall'URL della pagina:
+// funziona anche quando l'HTML è aperto in un iframe, in un'anteprima o con un <base> diverso.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!a) return;
+  var id = decodeURIComponent(a.getAttribute("href").slice(1));
+  var el = id && document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ block: "start" });
+  try { history.replaceState(null, "", "#" + id); } catch (err) {}
+}, true);
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/paolovolterra\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Paolo Volterra</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Ogni sabato gli studi via email: <a href="https://ghibbli863993.substack.com/subscribe">iscriviti a «In parole semplici»</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/paolovolterra/paolovolterra.github.io/issues/new" class="toc-action"><i class="bi bi-github"></i>Segnala un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>fatto con ︎♥️ &amp; <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

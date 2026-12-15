@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss  xmlns:atom="http://www.w3.org/2005/Atom"
-      xmlns:media="http://search.yahoo.com/mrss/"
-      xmlns:content="http://purl.org/rss/1.0/modules/content/"
-      xmlns:dc="http://purl.org/dc/elements/1.1/"
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
 <title>Paolo Volterra</title>
@@ -10,12 +10,336 @@
 <atom:link href="https://paolovolterra.com/posts.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.9.36</generator>
-<lastBuildDate>Wed, 09 Dec 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>I dati delle imprese come dati di elevato valore</title>
+  <dc:creator>Paolo Volterra</dc:creator>
+  <link>https://paolovolterra.com/posts/2612_HVDImprese/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="introduzione" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduzione</h1>
+<p>Il registro delle imprese è uno degli archivi pubblici più usati: serve a chi fa credito, a chi studia l’economia dei territori, a chi controlla gli appalti e a chi scrive di imprese. Dal 9 giugno 2024 l’Unione europea lo considera un insieme di «dati di elevato valore» e chiede che i suoi dati di base siano messi a disposizione di tutti, in blocco e con licenza aperta <span class="citation" data-cites="ue2023Reg138">[1]</span>.</p>
+<p>Questo documento guarda come i paesi hanno risposto. Non si ferma ai cataloghi dei dati aperti, che raccontano poco (sezione 2), ma legge i file e le interfacce dei registri: che cosa contengono (sezioni 3 e 4), come si ottengono (sezione 5), come trattano le persone fisiche (sezione 6). La sezione 7 colloca l’Italia nel confronto e la sezione 8 raccoglie le soluzioni già adottate altrove. Le osservazioni sono del 14 e 15 dicembre 2026.</p>
+</section>
+<section id="il-metro-che-cosa-chiede-il-regolamento" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Il metro: che cosa chiede il regolamento</h1>
+<p>Il Regolamento di esecuzione (UE) 2023/138 della Commissione elenca sei categorie di dati di elevato valore; la quinta riguarda le imprese e la proprietà delle imprese. È entrato in vigore il 9 febbraio 2023 e si applica dal 9 giugno 2024, sedici mesi dopo <span class="citation" data-cites="ue2023Reg138">[1]</span>. È un testo «rilevante ai fini del SEE» <span class="citation" data-cites="ue2023Reg138">[1]</span>: oltre ai 27 Stati membri riguarda Norvegia, Islanda e Liechtenstein, in tutto 30 paesi. Richiama inoltre la regola della direttiva sui dati aperti per cui le serie di dati di elevato valore sono messe a disposizione per il riutilizzo «a titolo gratuito» <span class="citation" data-cites="ue2023Reg138">[1]</span>.</p>
+<p>Per ogni impresa registrata, il punto 5.1 dell’allegato chiede otto informazioni di base: la ragione sociale, lo stato dell’impresa (chiusa, cancellata, liquidata, sciolta, attiva o inattiva) con la data di questi eventi, la data di registrazione, l’indirizzo della sede legale, la forma giuridica, il numero di registrazione, lo Stato membro e l’attività, per esempio con il codice NACE. Chiede inoltre i documenti contabili, bilanci compresi.</p>
+<p>Il punto 5.2 fissa le modalità. I dati vanno messi a disposizione senza ritardo dopo ogni aggiornamento, con la licenza Creative Commons BY 4.0 o una licenza equivalente, in un formato aperto leggibile dalle macchine, con una documentazione pubblica e, soprattutto, sia tramite interfacce di programmazione (API) sia con il download in blocco, a livello di singola impresa <span class="citation" data-cites="ue2023Reg138">[1]</span>.<sup>1</sup> Per i dati personali il regolamento prevede che la licenza possa avere «condizioni supplementari relative al riutilizzo» <span class="citation" data-cites="ue2023Reg138">[1]</span>: nel testo la protezione delle persone compare come condizione del riuso.</p>
+</section>
+<section id="il-catalogo-europeo-racconta-poco" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Il catalogo europeo racconta poco</h1>
+<p>Il portale europeo data.europa.eu raccoglie i cataloghi nazionali e permette di filtrare i dataset per categoria di elevato valore. A metà dicembre 2026, su circa 1,9 milioni di dataset, 30.561 sono marcati come dati di elevato valore e 178 rientrano nella categoria delle imprese <span class="citation" data-cites="dataeuropaHub2026">[2]</span>.</p>
+<p>Il numero sopravvaluta i dati dei registri. Dei 178 dataset, solo 50 vengono dai registri delle imprese, di dieci paesi: Lituania (20), Lussemburgo (15), Serbia (3), Danimarca, Francia, Irlanda, Lettonia e Malta (2 ciascuno), Grecia e Svezia (1 ciascuno). Gli altri sono classificati nella categoria ma riguardano altro: i 50 dataset austriaci sono bandi di gara, i 32 spagnoli elenchi regionali e registri di settore <span class="citation" data-cites="dataeuropaHub2026">[2]</span>. Solo nove Stati membri hanno il proprio registro fra gli editori della categoria; sei non hanno alcun dataset marcato come di elevato valore, in nessuna categoria.</p>
+<p>Anche le schede della Commissione sui registri delle imprese, nel portale europeo della giustizia elettronica, descrivono soprattutto la consultazione e le sue tariffe, diverse da paese a paese: in Irlanda le informazioni di base sono gratuite e il resto a pagamento, in Spagna l’accesso non è gratuito, in Belgio un file di dati aperti è gratuito previa registrazione. Nessuna delle 28 schede cita i dati di elevato valore o il regolamento 2023/138, e alcune sono ferme al 2016 <span class="citation" data-cites="ejustice2026BusinessRegisters">[3]</span>.</p>
+<p>L’assenza di un paese dal catalogo europeo, quindi, non dice che il paese non pubblichi il suo registro, e la presenza non dice che lo pubblichi davvero. Per sapere che cosa un paese distribuisce bisogna andare sul sito del registro e leggere i file: è quello che fanno le sezioni seguenti.</p>
+</section>
+<section id="che-cosa-si-distribuisce-un-nucleo-comune" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Che cosa si distribuisce: un nucleo comune</h1>
+<p>Per 17 paesi si sono potuti leggere i file veri o le risposte delle interfacce: i nomi dei campi, le prime righe, a volte l’intero file. Ogni campo è stato ricondotto a un concetto, per esempio «denominazione» o «data di cessazione», così da confrontare registri che usano lingue e nomi diversi. La Figura&nbsp;1 mostra quali concetti compaiono nei file di ciascun paese.</p>
+<div id="cell-fig-matrice" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-matrice" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-matrice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://paolovolterra.com/posts/2612_HVDImprese/index_files/figure-html/fig-matrice-output-1.png" width="757" height="518" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Concetti presenti nei file dei registri delle imprese, per paese (dicembre 2026). Una casella piena indica che almeno un campo dei file letti esprime quel concetto; i concetti con «(5.1)» sono quelli richiesti dal punto 5.1 dell’allegato del regolamento.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><em>In parole semplici:</em> ogni colonna è un paese e ogni riga un tipo di informazione; il verde dice che il paese la pubblica nei suoi file. Le prime righe, sopra la linea scura, sono le informazioni che il regolamento chiede: quasi tutti i paesi danno le prime quattro, molti meno la data di chiusura e il codice di attività.</p>
+<p>Il nucleo è quasi universale. L’identificativo e la denominazione compaiono in 16 paesi su 17 (mancano solo nei Paesi Bassi), la forma giuridica e la sede in 16 (manca il Lussemburgo, che pubblica i depositi annuali e non l’anagrafica), la data di registrazione o di inizio in 14. Il caso dei Paesi Bassi è il più netto: il loro file in blocco ha 1.942.937 righe, ma solo otto colonne (data di inizio, attività, forma giuridica, regione del codice postale e poche altre), senza ragione sociale, numero di registrazione né indirizzo; le imprese non si possono identificare <span class="citation" data-cites="kvk2026OpenDataset">[4]</span>.</p>
+<p>Due informazioni richieste dal regolamento sono molto meno diffuse. La data di cessazione compare in 6 paesi (Cechia, Finlandia, Irlanda, Lettonia, Lituania, Svezia): negli altri si sa che un’impresa è chiusa, ma non da quando. Il codice di attività compare in 7 paesi (Finlandia, Francia, Irlanda, Italia, Norvegia, Paesi Bassi, Romania); altri 5 descrivono l’attività solo a parole, il che rende difficile contare le imprese di un settore.</p>
+</section>
+<section id="oltre-il-minimo-persone-soci-bilanci" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Oltre il minimo: persone, soci, bilanci</h1>
+<p>Alcuni registri distribuiscono molto più di quanto il regolamento chieda. Gli organi di amministrazione e i rappresentanti compaiono in 6 paesi (Cechia, Cipro, Lituania, Norvegia, Polonia, Romania), i soci in 4 (Cechia, Estonia, Lituania, Polonia), i titolari effettivi in 2 (Cechia, Estonia).</p>
+<p>La Cechia pubblica il registro come 9.496 file, divisi per forma giuridica, tribunale e anno; ogni riga di impresa contiene tutte le iscrizioni con la loro data, quindi lo storico di sede, forma, oggetto, organi e soci <span class="citation" data-cites="dataorJustice2026">[5]</span>. La Lituania aggiunge gli organi di gestione con il numero di uomini e donne nei consigli, i soci, il capitale, le imprese cancellate con la data e l’elenco delle imprese in ritardo con il deposito del bilancio <span class="citation" data-cites="registrucentras2026JAR">[6]</span>. La Norvegia distribuisce ogni giorno l’intero registro, 1.181.938 unità in un file di 90 colonne, con addetti, capitale, date di fallimento e di liquidazione, sito e contatti, e in file separati le unità locali e le cariche <span class="citation" data-cites="brreg2026Enhetsregisteret">[7]</span>.</p>
+<p>I bilanci sono il punto in cui le differenze sono maggiori. Lituania, Lettonia, Lussemburgo ed Estonia pubblicano le voci di bilancio in forma strutturata, per impresa e per anno <span class="citation" data-cites="registrucentras2026JAR lvUR2026Finance lbr2026AnnualDeposits rik2026Avaandmed">[6], [8], [9], [10]</span>. L’Irlanda pubblica l’elenco dei bilanci depositati, con le date, ma non i numeri <span class="citation" data-cites="cro2026FinancialStatements">[11]</span>.</p>
+</section>
+<section id="come-si-distribuisce-cinque-modelli" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Come si distribuisce: cinque modelli</h1>
+<p>Il regolamento chiede API e download in blocco. Nella pratica i 30 paesi si dividono in cinque modelli, riassunti nella Tabella&nbsp;1: la classificazione è un giudizio dell’autore, fondato sui file letti e sulle risposte dei server al 15 dicembre 2026.</p>
+<div class="cell" data-execution_count="3">
+<div id="tbl-modelli" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modelli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabella&nbsp;1: Modelli di distribuzione dei dati dei registri delle imprese nei 30 paesi tenuti al Regolamento (UE) 2023/138, dicembre 2026.
+</figcaption>
+<div aria-describedby="tbl-modelli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 4%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modello</th>
+<th style="text-align: right;">Paesi</th>
+<th style="text-align: left;">Quali</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A. Registro intero in un file aperto, senza registrazione</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">Cipro (ripubblicazione di terzi), Estonia, Finlandia, Francia, Irlanda, Lettonia, Lituania, Malta, Norvegia, Slovenia, Svezia</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B. File aperto ma ridotto, periodico o frammentato</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Cechia, Lussemburgo, Paesi Bassi, Romania</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C. Dati disponibili solo con chiave, registrazione o contratto</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Austria, Belgio, Croazia, Danimarca, Grecia, Islanda (servizio di una società privata)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D. Solo per singola impresa o a pezzi</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Italia, Polonia, Slovacchia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E. Nessun canale aperto con dati per impresa trovato</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Bulgaria, Germania, Liechtenstein, Portogallo, Spagna, Ungheria</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><em>In parole semplici:</em> in undici paesi il registro si scarica per intero senza registrazione (a Cipro attraverso una ripubblicazione di terzi); negli altri bisogna accontentarsi di un file incompleto, registrarsi, firmare un contratto, procedere un’impresa alla volta, oppure non si trova un canale di distribuzione.</p>
+<p><strong>Modello A: il registro intero in un file.</strong> Francia, Irlanda, Svezia, Lettonia, Malta, Lituania, Estonia, Finlandia, Norvegia, Slovenia e Cipro pubblicano tutto il registro in uno o più file scaricabili senza registrazione. La base Sirene dell’Insee si legge per intero anche a distanza: al 1° dicembre 2026 conta 30.397.333 unità legali e 44.706.905 stabilimenti, con indirizzo e coordinate <span class="citation" data-cites="insee2026Sirene">[12]</span>. Basta una sola interrogazione del file nazionale per contare le sedi delle imprese di informatica di Lione: sono 11.270 <span class="citation" data-cites="insee2026Sirene">[12]</span>. La Finlandia pubblica ogni giorno le sue 467.492 imprese in un unico file con lo storico di nomi, forme e iscrizioni <span class="citation" data-cites="prh2026AvoinData">[13]</span>; l’Estonia ogni giorno 382.676 soggetti con soci, titolari effettivi e bilanci <span class="citation" data-cites="rik2026Avaandmed">[10]</span>. Il file sloveno è completo ma povero: 295.472 righe con dodici colonne, senza stato, date né attività <span class="citation" data-cites="ajpes2026PRS">[14]</span>. Il registro di Cipro è stato letto in una ripubblicazione di terzi, quella di OpenSanctions, perché il file originale non è stato trovato sul portale nazionale; vi compaiono 577.565 società con numero, nome, forma, data di costituzione e stato, e 1.191.667 cariche <span class="citation" data-cites="opensanctions2026CyCompanies">[15]</span>.</p>
+<p><strong>Modello B: un file aperto, ma ridotto, periodico o frammentato.</strong> La Cechia divide il registro in 9.496 file <span class="citation" data-cites="dataorJustice2026">[5]</span>; i Paesi Bassi tolgono dal file in blocco il nome e il numero delle imprese, lasciati a un’interfaccia con limiti di frequenza <span class="citation" data-cites="kvk2026OpenDataset">[4]</span>; la Romania pubblica l’intero registro in sei file, con licenza CC BY 4.0, ma a scadenze periodiche, l’ultima al 3 dicembre 2026 <span class="citation" data-cites="onrc2026DataGovRo">[16]</span>; il Lussemburgo pubblica i depositi annuali con le voci di bilancio, non l’anagrafica completa <span class="citation" data-cites="lbr2026AnnualDeposits">[9]</span>.</p>
+<p><strong>Modello C: dati disponibili con credenziali o contratto.</strong> In Grecia, Danimarca e Croazia le interfacce dei registri rispondono solo con una chiave o un utente <span class="citation" data-cites="gemi2026OpenData cvr2026Distribution sudreg2026Api">[17], [18], [19]</span>. In Islanda l’interfaccia documentata dei registri nazionali è gestita da una società privata e richiede una chiave <span class="citation" data-cites="ja2026Skra">[20]</span>. In Belgio, secondo la scheda della Commissione, un file di dati aperti è gratuito previa registrazione, e la pagina dei file chiede le credenziali <span class="citation" data-cites="ejustice2026BusinessRegisters kbo2026OpenData">[3], [21]</span>. In Austria, secondo l’accordo tipo di riuso del Ministero della giustizia nella versione di luglio 2024, i dati dell’allegato 5 sono gratuiti, ma dentro un contratto <span class="citation" data-cites="bmj2024IWGFirmenbuch">[22]</span>.<sup>2</sup> L’accordo vieta la sublicenza e la cessione dei dati grezzi a imprese non collegate, limita l’uso dei dati personali ai fini del registro e affida la fatturazione a centri autorizzati ad aggiungere un compenso per l’interfaccia <span class="citation" data-cites="bmj2024IWGFirmenbuch">[22]</span>.</p>
+<p><strong>Modello D: un’impresa alla volta, o a pezzi.</strong> La Polonia offre un’interfaccia senza chiave che restituisce l’estratto di un’impresa dato il suo numero, più l’elenco giornaliero dei numeri modificati; il registro si ricostruisce solo un’impresa alla volta <span class="citation" data-cites="krs2026Api">[23]</span>. La Slovacchia ha un’interfaccia simile per singola impresa <span class="citation" data-cites="rpo2026Api">[24]</span>. L’Italia, descritta nella sezione 7, distribuisce a pezzi.</p>
+<p><strong>Modello E: nessun canale aperto trovato.</strong> In Spagna il portale dei registradores pubblica solo statistiche e il bollettino ufficiale riporta gli atti pubblicati, non il registro <span class="citation" data-cites="corpme2026OpenData boe2026BormeApi">[25], [26]</span>; in Portogallo i dataset del registro commerciale sono conteggi statistici <span class="citation" data-cites="dadosgovpt2026IRN">[27]</span>; in Germania il catalogo nazionale non contiene il registro <span class="citation" data-cites="govdata2026Handelsregister">[28]</span>; il portale bulgaro ha rifiutato la richiesta (errore 403) <span class="citation" data-cites="egovbg2026">[29]</span>. Per Ungheria e Liechtenstein le fonti disponibili descrivono solo la consultazione, gratuita o a pagamento <span class="citation" data-cites="kyckr2026Hungary handelsregisterLi2026">[30], [31]</span>. Che non si sia trovato un canale non prova che non esista: è l’esito della ricerca a quella data.</p>
+</section>
+<section id="le-persone-fisiche-scelte-opposte" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Le persone fisiche: scelte opposte</h1>
+<p>La protezione dei dati personali è l’argomento più usato per limitare la distribuzione dei registri. I paesi europei la applicano in modi opposti.</p>
+<p>La Francia include gli imprenditori individuali, con nome e cognome: 7,9 milioni attivi e 9,3 milioni cessati. Chi non vuole comparire può chiedere una diffusione parziale, che riguarda il 10,6% delle unità, quasi tutte persone fisiche <span class="citation" data-cites="insee2026Sirene">[12]</span>. L’Estonia pubblica nome e cognome dei soci e dei titolari effettivi; al posto del codice personale dà un codice derivato (un hash), che evita di diffondere il codice ma non rende anonima la persona, e i file hanno anche un campo per la data di nascita <span class="citation" data-cites="rik2026Avaandmed">[10]</span>. Norvegia, Cechia e Romania danno nome e data di nascita di dirigenti, membri degli organi o rappresentanti legali <span class="citation" data-cites="brreg2026Enhetsregisteret dataorJustice2026 onrc2026DataGovRo">[5], [7], [16]</span>. All’estremo opposto, i Paesi Bassi tolgono dal file in blocco anche la ragione sociale delle società <span class="citation" data-cites="kvk2026OpenDataset">[4]</span>.</p>
+<p>Il regolamento consente condizioni supplementari per il riuso dei dati personali <span class="citation" data-cites="ue2023Reg138">[1]</span>. L’esempio francese mostra una tutela delle persone costruita dentro il download in blocco: l’interessato può opporsi e i suoi dati escono in forma ridotta, senza che il paese rinunci al file completo <span class="citation" data-cites="insee2026Sirene">[12]</span>.</p>
+</section>
+<section id="litalia-nel-confronto" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> L’Italia nel confronto</h1>
+<section id="fuori-dai-cataloghi" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="fuori-dai-cataloghi"><span class="header-section-number">8.1</span> Fuori dai cataloghi</h2>
+<p>Sul catalogo nazionale dati.gov.it, a metà dicembre 2026, nessun dataset è classificato nella categoria di elevato valore delle imprese; i 721 dataset con una categoria di elevato valore riguardano soprattutto dati geografici, ambiente e statistiche <span class="citation" data-cites="datigovitCkan2026">[32]</span>. Il portale dei dati di elevato valore sulle imprese, gestito da InfoCamere, non compare nel catalogo nazionale e quindi nemmeno in quello europeo <span class="citation" data-cites="datigovitCkan2026 dataeuropaHub2026">[2], [32]</span>. L’Italia arriva sul portale europeo solo con statistiche aggregate sulle imprese, non con dati per singola impresa <span class="citation" data-cites="dataeuropaHub2026">[2]</span>.</p>
+</section>
+<section id="che-cosa-cè" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="che-cosa-cè"><span class="header-section-number">8.2</span> Che cosa c’è</h2>
+<p>Il portale distribuisce nove campi: ragione sociale, forma giuridica, codice fiscale, stato di attività, data di registrazione, indirizzo della sede legale, codice NACE, data di aggiornamento e data di erogazione <span class="citation" data-cites="infocamere2026Istruzioni infocamere2026Export">[33], [34]</span>. Copre solo le società di capitali e di persone: le imprese individuali sono escluse <span class="citation" data-cites="infocamere2026Istruzioni">[33]</span>.</p>
+<p>Rispetto al punto 5.1 del regolamento mancano la data degli eventi di stato, quindi la data di cancellazione o di liquidazione, e lo Stato membro. In un file scaricato dal portale per Pomezia e per la divisione della costruzione di edifici, lo stato ha solo due valori, «Registrata» e «Cancellata», senza data; sei società che hanno «in liquidazione» nella ragione sociale risultano «Registrata» <span class="citation" data-cites="infocamere2026Export">[34]</span>. I documenti contabili e i bilanci sono, nel giudizio della stessa AgID, «non ancora disponibili» <span class="citation" data-cites="agid2026VademecumHVD">[35]</span>. Mancano anche le informazioni che altri paesi aggiungono oltre il minimo: organi, soci, titolari effettivi, capitale, addetti, unità locali.</p>
+</section>
+<section id="come-si-ottiene" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="come-si-ottiene"><span class="header-section-number">8.3</span> Come si ottiene</h2>
+<p>Il download in blocco richiede il CAP, almeno le prime tre cifre, e in alternativa il codice di attività o la forma giuridica <span class="citation" data-cites="infocamere2026Istruzioni">[33]</span>. Ogni richiesta è protetta da un controllo CAPTCHA <span class="citation" data-cites="infocamere2026Portale">[36]</span> e i servizi funzionano solo nei giorni feriali, dalle 8 alle 18 <span class="citation" data-cites="infocamere2026Istruzioni">[33]</span>.<sup>3</sup> Le API documentate fanno solo ricerche puntuali: per codice fiscale, oppure per ragione sociale, codice di attività e CAP insieme, con un token ricevuto per posta elettronica <span class="citation" data-cites="infocamere2026Istruzioni">[33]</span>.</p>
+<p>Con queste regole, l’intero archivio delle società si ricompone solo a pezzi. Combinando i 205 prefissi CAP a tre cifre con i sei tipi di società indicati nel manuale servono almeno 1.230 richieste, ciascuna con il suo CAPTCHA; procedendo per divisione di attività le richieste salgono fino a 18.040, una per ognuna delle 88 divisioni della classificazione NACE <span class="citation" data-cites="geonamesIT2026 eurostatNaceR2 infocamere2026Istruzioni">[33], [37], [38]</span>. Il calcolo è dell’autore e dà un ordine di grandezza: il numero di forme giuridiche del menu del portale potrebbe essere più alto. L’AgID, nel suo Vademecum del 2026, giudica questi criteri non coerenti con il regolamento <span class="citation" data-cites="agid2026VademecumHVD">[35]</span>.<sup>4</sup></p>
+<p>Il file ottenuto, inoltre, non è un CSV valido. I valori sono separati da virgole, ma senza virgolette: quando la ragione sociale o l’indirizzo contengono una virgola, la riga ha un campo in più. Nel file di Pomezia, 160 imprese, tre righe hanno 10 o 11 campi invece di 9 e cinque ragioni sociali contengono le virgolette; un lettore CSV conforme allo standard, come quello della libreria di Python, fonde 52 righe e restituisce 109 imprese invece di 160, mentre altri lettori si fermano con un errore o scartano le righe con campi in più <span class="citation" data-cites="infocamere2026Export">[34]</span>.</p>
+</section>
+<section id="una-scelta-annunciata" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="una-scelta-annunciata"><span class="header-section-number">8.4</span> Una scelta annunciata</h2>
+<p>Questi limiti non sono un difetto tecnico emerso dopo. Nel dicembre 2023 la guida operativa dell’AgID annunciava per le imprese parametri di ricerca disegnati per contenere i volumi di estrazione e un controllo dei volumi giornalieri di ciascun utente, motivati con la protezione dei dati personali e con la capacità dei sistemi <span class="citation" data-cites="agid2023GuidaHVD">[39]</span>.<sup>5</sup> La stessa guida rinviava a versioni successive le indicazioni sui documenti e sui conti aziendali <span class="citation" data-cites="agid2023GuidaHVD">[39]</span>.</p>
+<p>Le statistiche di elevato valore sono invece servite meglio: l’Istat pubblica una parte delle serie con interfacce standard (SDMX), ma nessuna riguarda le imprese <span class="citation" data-cites="istatHVD2025">[40]</span>.</p>
+</section>
+</section>
+<section id="che-cosa-si-potrebbe-fare-soluzioni-già-adottate" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Che cosa si potrebbe fare: soluzioni già adottate</h1>
+<p>Il confronto suggerisce interventi concreti, ciascuno già in uso in almeno un paese europeo.</p>
+<ul>
+<li><p><strong>Un file unico dell’intero registro</strong>, come in Norvegia, Finlandia ed Estonia, che lo aggiornano ogni giorno, e in Irlanda e Svezia, al posto dei pezzi per CAP e settore <span class="citation" data-cites="brreg2026Enhetsregisteret prh2026AvoinData rik2026Avaandmed cro2026Companies bolagsverket2026Bulk">[7], [10], [13], [41], [42]</span>.</p></li>
+<li><p><strong>La data della cessazione</strong>, come in Svezia, Irlanda, Lettonia e Lituania, così che si possa sapere da quando un’impresa non esiste più, e il suo motivo, come in Svezia <span class="citation" data-cites="bolagsverket2026Bulk cro2026Companies lvUR2026Register registrucentras2026JAR">[6], [41], [42], [43]</span>.</p></li>
+<li><p><strong>Lo storico delle iscrizioni, con le date</strong>, come in Cechia e Finlandia, e le date delle procedure (fallimento, liquidazione), come in Norvegia <span class="citation" data-cites="dataorJustice2026 prh2026AvoinData brreg2026Enhetsregisteret">[5], [7], [13]</span>.</p></li>
+<li><p><strong>Il codice ufficiale del comune accanto all’indirizzo</strong>, come in Estonia, Lettonia e Norvegia; in Italia sarebbe il codice Istat <span class="citation" data-cites="rik2026Avaandmed lvUR2026Register brreg2026Enhetsregisteret">[7], [10], [43]</span>.</p></li>
+<li><p><strong>Le unità locali in un file a parte</strong>, come in Norvegia e in Francia <span class="citation" data-cites="brreg2026Enhetsregisteret insee2026Sirene">[7], [12]</span>.</p></li>
+<li><p><strong>Le imprese individuali, con una tutela delle persone dentro il file</strong>, come la diffusione ridotta su richiesta dell’interessato in Francia <span class="citation" data-cites="insee2026Sirene">[12]</span>.</p></li>
+<li><p><strong>Le voci di bilancio in forma strutturata</strong>, come in Lituania, Lettonia ed Estonia <span class="citation" data-cites="registrucentras2026JAR lvUR2026Finance rik2026Avaandmed">[6], [8], [10]</span>.</p></li>
+<li><p><strong>Un CSV conforme allo standard</strong>, con i campi tra virgolette quando contengono separatori, e la registrazione del dataset nei cataloghi nazionale ed europeo.</p></li>
+</ul>
+</section>
+<section id="limiti-del-confronto" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Limiti del confronto</h1>
+<p>Le osservazioni sono del 14 e 15 dicembre 2026 e possono cambiare in fretta. La classificazione dei 30 paesi nei cinque modelli e l’assegnazione dei campi ai concetti della Figura&nbsp;1 sono giudizi dell’autore, fondati sui file letti e sulle risposte dei registri. La matrice dice se un’informazione compare nei file letti, non se il paese la pubblica in altri file. Per Cipro i dati sono stati letti in una ripubblicazione di terzi; per Ungheria e Liechtenstein l’assenza di un canale aperto si basa su fonti secondarie; per l’Islanda la classificazione si basa sul servizio di una società privata, non su un canale del registro; per l’Austria non è stato verificato se l’accordo del 2024 sia ancora quello in uso. Per i paesi che richiedono chiavi o contratti non si sono ottenute le credenziali, quindi il contenuto dei loro dati non entra nella matrice.</p>
+<hr>
+<p><strong>Nota metodologica</strong></p>
+<p>Questo documento nasce dall’interazione di tre componenti. L’autore definisce le domande, esercita il giudizio critico e assume la responsabilità scientifica ed editoriale del risultato. Strumenti di intelligenza artificiale generativa sono impiegati a supporto della ricerca bibliografica, della lettura, della sintesi, della riorganizzazione argomentativa e della revisione del testo. Un’infrastruttura open source sviluppata dall’autore automatizza il reperimento, l’armonizzazione e il controllo dei dati dalle fonti statistiche ufficiali, e mantiene l’elaborazione documentata e riproducibile.</p>
+<p>Le fonti sono pubblicamente accessibili e citate con la loro denominazione ufficiale; l’analisi è pertanto integralmente auditabile e replicabile da terzi a partire da esse. Le tabelle e i grafici sono elaborazioni dell’autore: calcoli, aggregazioni, trasformazioni e scelte di rappresentazione sono attribuibili all’autore e non agli enti produttori dei dati.</p>
+<p>La responsabilità per le fonti utilizzate, le analisi condotte, le elaborazioni effettuate, le interpretazioni proposte e le conclusioni formulate resta interamente in capo all’autore. L’intelligenza artificiale è stata impiegata come ambiente di supporto cognitivo ed editoriale, non come fonte primaria, autore autonomo o sostituto del giudizio critico.</p>
+</section>
+<section id="bibliografia" class="level1 unnumbered">
+<h1 class="unnumbered">Bibliografia</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0">
+<div id="ref-ue2023Reg138" class="csl-entry">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Commissione europea, <span>«Regolamento di esecuzione (UE) 2023/138 della Commissione del 21 dicembre 2022 che stabilisce un elenco di specifiche serie di dati di elevato valore e le relative modalità di pubblicazione e riutilizzo»</span>. Gazzetta ufficiale dell’Unione europea L 19 del 20.1.2023, pp. 43 ss., 2023. Disponibile su: <a href="https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/ita">https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/ita</a></div>
+</div>
+<div id="ref-dataeuropaHub2026" class="csl-entry">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Ufficio delle pubblicazioni dell’Unione europea, <span>«data.europa.eu, portale europeo dei dati: catalogo dei dataset di elevato valore»</span>. 2026. Disponibile su: <a href="https://data.europa.eu/api/hub/search/search">https://data.europa.eu/api/hub/search/search</a></div>
+</div>
+<div id="ref-ejustice2026BusinessRegisters" class="csl-entry">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">European Commission, <span>«Business registers in EU countries»</span>. European e-Justice Portal, 2026. Disponibile su: <a href="https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-eu-countries_en">https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-eu-countries_en</a></div>
+</div>
+<div id="ref-kvk2026OpenDataset" class="csl-entry">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Kamer van Koophandel, <span>«KVK Handelsregister Open Dataset Basis Bedrijfsgegevens»</span>. 2026. Disponibile su: <a href="https://www.kvk.nl/producten-bestellen/kvk-handelsregister-open-data-set/">https://www.kvk.nl/producten-bestellen/kvk-handelsregister-open-data-set/</a></div>
+</div>
+<div id="ref-dataorJustice2026" class="csl-entry">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Ministerstvo spravedlnosti ČR, <span>«Veřejný rejstřík a Sbírka listin: otevřená data»</span>. 2026. Disponibile su: <a href="https://dataor.justice.cz/">https://dataor.justice.cz/</a></div>
+</div>
+<div id="ref-registrucentras2026JAR" class="csl-entry">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Valstybės įmonė Registrų centras, <span>«Juridinių asmenų registras: atviri duomenys (JAR_IREGISTRUOTI, JAR_ISREGISTRUOTI, JAR_VALDYMAS, JAR_FA_RODIKLIAI, JADIS)»</span>. 2026. Disponibile su: <a href="https://www.registrucentras.lt/aduomenys/">https://www.registrucentras.lt/aduomenys/</a></div>
+</div>
+<div id="ref-brreg2026Enhetsregisteret" class="csl-entry">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Brønnøysundregistrene, <span>«Enhetsregisteret: åpne data (API, totalbestand)»</span>. 2026. Disponibile su: <a href="https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html">https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html</a></div>
+</div>
+<div id="ref-lvUR2026Finance" class="csl-entry">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">Latvijas Republikas Uzņēmumu reģistrs, <span>«Financial data of the annual accounts (financial_statements, balance_sheets, income_statements, cash_flow)»</span>. 2026. Disponibile su: <a href="https://data.gov.lv/dati/dataset/8d31b878-536a-44aa-a013-8bc6b669d477">https://data.gov.lv/dati/dataset/8d31b878-536a-44aa-a013-8bc6b669d477</a></div>
+</div>
+<div id="ref-lbr2026AnnualDeposits" class="csl-entry">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">Luxembourg Business Registers, <span>«HVD - Annex 5 Companies and Company Ownership - Annual deposits 2012-2026»</span>. 2026. Disponibile su: <a href="https://hvdapi.data.public.lu/nonspatial/hvd_annualdeposits2025">https://hvdapi.data.public.lu/nonspatial/hvd_annualdeposits2025</a></div>
+</div>
+<div id="ref-rik2026Avaandmed" class="csl-entry">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">Registrite ja Infosüsteemide Keskus, <span>«e-Business Register open data»</span>. 2026. Disponibile su: <a href="https://avaandmed.ariregister.rik.ee/en/downloading-open-data">https://avaandmed.ariregister.rik.ee/en/downloading-open-data</a></div>
+</div>
+<div id="ref-cro2026FinancialStatements" class="csl-entry">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">Companies Registration Office (Ireland), <span>«Financial Statements (financial_statements.csv, 2023, 2024)»</span>. 2026. Disponibile su: <a href="https://opendata.cro.ie/dataset/99e64d94-0a2f-4cd1-b237-7164bec1426e">https://opendata.cro.ie/dataset/99e64d94-0a2f-4cd1-b237-7164bec1426e</a></div>
+</div>
+<div id="ref-insee2026Sirene" class="csl-entry">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">Insee, <span>«Base Sirene des entreprises et de leurs établissements (SIREN, SIRET): StockUniteLegale e StockEtablissement, formato Parquet, 1er décembre 2026»</span>. 2026. Disponibile su: <a href="https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret">https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret</a></div>
+</div>
+<div id="ref-prh2026AvoinData" class="csl-entry">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">Patentti- ja rekisterihallitus, <span>«PRH open data: YTJ API v3, all companies»</span>. 2026. Disponibile su: <a href="https://avoindata.prh.fi/opendata-ytj-api/v3/all_companies">https://avoindata.prh.fi/opendata-ytj-api/v3/all_companies</a></div>
+</div>
+<div id="ref-ajpes2026PRS" class="csl-entry">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">AJPES, <span>«Poslovni register Slovenije»</span>. 2026. Disponibile su: <a href="https://podatki.gov.si/dataset/poslovni-register-slovenije">https://podatki.gov.si/dataset/poslovni-register-slovenije</a></div>
+</div>
+<div id="ref-opensanctions2026CyCompanies" class="csl-entry">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">OpenSanctions, <span>«Cyprus Companies and Corporate Officers»</span>. 2026. Disponibile su: <a href="https://www.opensanctions.org/datasets/cy_companies">https://www.opensanctions.org/datasets/cy_companies</a></div>
+</div>
+<div id="ref-onrc2026DataGovRo" class="csl-entry">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">Oficiul Național al Registrului Comerțului, <span>«Firme înregistrate la Registrul Comerțului până la data de 03.12.2026»</span>. 2026. Disponibile su: <a href="https://data.gov.ro/organization/onrc">https://data.gov.ro/organization/onrc</a></div>
+</div>
+<div id="ref-gemi2026OpenData" class="csl-entry">
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">Γ.Ε.ΜΗ., <span>«GEMI Open Data API»</span>. 2026. Disponibile su: <a href="https://opendata-api.businessportal.gr/opendata/docs/">https://opendata-api.businessportal.gr/opendata/docs/</a></div>
+</div>
+<div id="ref-cvr2026Distribution" class="csl-entry">
+<div class="csl-left-margin">[18] </div><div class="csl-right-inline">Erhvervsstyrelsen, <span>«CVR: system-til-system adgang (Elasticsearch)»</span>. 2026. Disponibile su: <a href="https://erhvervsstyrelsen.dk/kom-godt-igang-med-elasticSearch">https://erhvervsstyrelsen.dk/kom-godt-igang-med-elasticSearch</a></div>
+</div>
+<div id="ref-sudreg2026Api" class="csl-entry">
+<div class="csl-left-margin">[19] </div><div class="csl-right-inline">Ministarstvo pravosuđa, uprave i digitalne transformacije, <span>«Sudski registar – API»</span>. 2026. Disponibile su: <a href="https://sudreg-data.gov.hr/">https://sudreg-data.gov.hr/</a></div>
+</div>
+<div id="ref-ja2026Skra" class="csl-entry">
+<div class="csl-left-margin">[20] </div><div class="csl-right-inline">Já hf., <span>«National registers API (skrá v1)»</span>. 2026. Disponibile su: <a href="https://gagnatorg.ja.is/docs/skra/v1/">https://gagnatorg.ja.is/docs/skra/v1/</a></div>
+</div>
+<div id="ref-kbo2026OpenData" class="csl-entry">
+<div class="csl-left-margin">[21] </div><div class="csl-right-inline">FOD Economie, <span>«KBO/BCE Open Data»</span>. 2026. Disponibile su: <a href="https://kbopub.economie.fgov.be/kbo-open-data">https://kbopub.economie.fgov.be/kbo-open-data</a></div>
+</div>
+<div id="ref-bmj2024IWGFirmenbuch" class="csl-entry">
+<div class="csl-left-margin">[22] </div><div class="csl-right-inline">Bundesministerium für Justiz, <span>«IWG-Vereinbarung Firmenbuch, Stand Juli 2024»</span>. 2024. Disponibile su: <a href="https://bmj.gv.at/dam/jcr:9dbdf2de-70d6-46b9-b5c1-c5e1e4e15ce6/iwg-vereinbarung_firmenbuch_Stand%20Juli%202024.pdf">https://bmj.gv.at/dam/jcr:9dbdf2de-70d6-46b9-b5c1-c5e1e4e15ce6/iwg-vereinbarung_firmenbuch_Stand%20Juli%202024.pdf</a></div>
+</div>
+<div id="ref-krs2026Api" class="csl-entry">
+<div class="csl-left-margin">[23] </div><div class="csl-right-inline">Ministerstwo Sprawiedliwości, <span>«API Krajowego Rejestru Sądowego»</span>. 2026. Disponibile su: <a href="https://api-krs.ms.gov.pl/">https://api-krs.ms.gov.pl/</a></div>
+</div>
+<div id="ref-rpo2026Api" class="csl-entry">
+<div class="csl-left-margin">[24] </div><div class="csl-right-inline">Štatistický úrad SR, <span>«Register právnických osôb – API»</span>. 2026. Disponibile su: <a href="https://api.statistics.sk/rpo/v1/">https://api.statistics.sk/rpo/v1/</a></div>
+</div>
+<div id="ref-corpme2026OpenData" class="csl-entry">
+<div class="csl-left-margin">[25] </div><div class="csl-right-inline">Colegio de Registradores, <span>«OpenData – Corpme»</span>. 2026. Disponibile su: <a href="https://opendata.registradores.org/">https://opendata.registradores.org/</a></div>
+</div>
+<div id="ref-boe2026BormeApi" class="csl-entry">
+<div class="csl-left-margin">[26] </div><div class="csl-right-inline">Agencia Estatal Boletín Oficial del Estado, <span>«API de datos abiertos del BORME»</span>. 2026. Disponibile su: <a href="https://www.boe.es/datosabiertos/api/borme/sumario/20261214">https://www.boe.es/datosabiertos/api/borme/sumario/20261214</a></div>
+</div>
+<div id="ref-dadosgovpt2026IRN" class="csl-entry">
+<div class="csl-left-margin">[27] </div><div class="csl-right-inline">Instituto dos Registos e do Notariado, <span>«Registo Comercial Online; Ficheiro Central de Pessoas Coletivas»</span>. 2026. Disponibile su: <a href="https://dados.gov.pt/en/datasets/rco/">https://dados.gov.pt/en/datasets/rco/</a></div>
+</div>
+<div id="ref-govdata2026Handelsregister" class="csl-entry">
+<div class="csl-left-margin">[28] </div><div class="csl-right-inline">GovData, <span>«GovData, catalogo nazionale dei dati aperti»</span>. 2026. Disponibile su: <a href="https://www.govdata.de/">https://www.govdata.de/</a></div>
+</div>
+<div id="ref-egovbg2026" class="csl-entry">
+<div class="csl-left-margin">[29] </div><div class="csl-right-inline">Министерство на електронното управление, <span>«Портал за отворени данни data.egov.bg»</span>. 2026. Disponibile su: <a href="https://data.egov.bg/">https://data.egov.bg/</a></div>
+</div>
+<div id="ref-kyckr2026Hungary" class="csl-entry">
+<div class="csl-left-margin">[30] </div><div class="csl-right-inline">Kyckr, <span>«Hungary’s Company Registry (2026 Update)»</span>. 2026. Disponibile su: <a href="https://www.kyckr.com/blog/hungary-company-register-search">https://www.kyckr.com/blog/hungary-company-register-search</a></div>
+</div>
+<div id="ref-handelsregisterLi2026" class="csl-entry">
+<div class="csl-left-margin">[31] </div><div class="csl-right-inline">Amt für Justiz, Fürstentum Liechtenstein, <span>«Handelsregister, Firmenindex»</span>. 2026. Disponibile su: <a href="https://www.handelsregister.li/">https://www.handelsregister.li/</a></div>
+</div>
+<div id="ref-datigovitCkan2026" class="csl-entry">
+<div class="csl-left-margin">[32] </div><div class="csl-right-inline">AgID, <span>«dati.gov.it, catalogo nazionale dei dati aperti»</span>. 2026. Disponibile su: <a href="https://www.dati.gov.it/opendata/api/3/action/package_search">https://www.dati.gov.it/opendata/api/3/action/package_search</a></div>
+</div>
+<div id="ref-infocamere2026Istruzioni" class="csl-entry">
+<div class="csl-left-margin">[33] </div><div class="csl-right-inline">InfoCamere, <em>Informazioni del settore pubblico. Istruzioni di utilizzo</em>, Versione 2, 22/10/2026. 2026. Disponibile su: <a href="https://hvdataset.infocamere.it/assets/documents/Istruzioni_di_utilizzo.pdf">https://hvdataset.infocamere.it/assets/documents/Istruzioni_di_utilizzo.pdf</a></div>
+</div>
+<div id="ref-infocamere2026Export" class="csl-entry">
+<div class="csl-left-margin">[34] </div><div class="csl-right-inline">InfoCamere e Unioncamere, <span>«Portale dei dati di elevato valore sulle imprese: download a blocchi»</span>. 2026. Disponibile su: <a href="https://hvdataset.infocamere.it/#/research">https://hvdataset.infocamere.it/#/research</a></div>
+</div>
+<div id="ref-agid2026VademecumHVD" class="csl-entry">
+<div class="csl-left-margin">[35] </div><div class="csl-right-inline">AgID, <span>«Vademecum sull’importanza dei dati di elevato valore in ottica di governo aperto»</span>, Agenzia per l’Italia Digitale, Italia Open Gov, 2026. Disponibile su: <a href="https://open.gov.it/sites/default/files/media/documents/2026-07/Vademecum%20sull%E2%80%99importanza%20dei%20dati%20di%20elevato%20valore%20in%20ottica%20di%20governo%20aperto%20-%20AgID%20%28%20Versione%201.4%29_1.pdf">https://open.gov.it/sites/default/files/media/documents/2026-07/Vademecum%20sull%E2%80%99importanza%20dei%20dati%20di%20elevato%20valore%20in%20ottica%20di%20governo%20aperto%20-%20AgID%20%28%20Versione%201.4%29_1.pdf</a></div>
+</div>
+<div id="ref-infocamere2026Portale" class="csl-entry">
+<div class="csl-left-margin">[36] </div><div class="csl-right-inline">InfoCamere, <span>«Portale dei dati di elevato valore sulle imprese (hvdataset)»</span>. 2026. Disponibile su: <a href="https://hvdataset.infocamere.it/">https://hvdataset.infocamere.it/</a></div>
+</div>
+<div id="ref-geonamesIT2026" class="csl-entry">
+<div class="csl-left-margin">[37] </div><div class="csl-right-inline">GeoNames, <span>«GeoNames Postal Code dataset, Italia (IT.zip)»</span>. 2026. Disponibile su: <a href="https://download.geonames.org/export/zip/IT.zip">https://download.geonames.org/export/zip/IT.zip</a></div>
+</div>
+<div id="ref-eurostatNaceR2" class="csl-entry">
+<div class="csl-left-margin">[38] </div><div class="csl-right-inline">Eurostat, <span>«Codelist NACE_R2 (API SDMX 2.1)»</span>. 2026. Disponibile su: <a href="https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/codelist/ESTAT/NACE_R2/latest?format=TSV">https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/codelist/ESTAT/NACE_R2/latest?format=TSV</a></div>
+</div>
+<div id="ref-agid2023GuidaHVD" class="csl-entry">
+<div class="csl-left-margin">[39] </div><div class="csl-right-inline">AgID, <span>«Guida operativa sulle serie di dati di elevato valore. Documento di orientamento per l’attuazione del Regolamento di esecuzione (UE) 2023/138 e delle Linee Guida per l’apertura dei dati e il riutilizzo dell’informazione del settore pubblico»</span>, Agenzia per l’Italia Digitale, dic. 2023. Disponibile su: <a href="https://www.agid.gov.it/sites/default/files/repository_files/guida_operativa_hvd_-_ver._1.0.pdf">https://www.agid.gov.it/sites/default/files/repository_files/guida_operativa_hvd_-_ver._1.0.pdf</a></div>
+</div>
+<div id="ref-istatHVD2025" class="csl-entry">
+<div class="csl-left-margin">[40] </div><div class="csl-right-inline">Istat, <span>«High value datasets»</span>. 2025. Disponibile su: <a href="https://www.istat.it/dati/open-data/high-value-datasets/">https://www.istat.it/dati/open-data/high-value-datasets/</a></div>
+</div>
+<div id="ref-cro2026Companies" class="csl-entry">
+<div class="csl-left-margin">[41] </div><div class="csl-right-inline">Companies Registration Office (Ireland), <span>«Company Records (companies.csv.zip)»</span>. 2026. Disponibile su: <a href="https://opendata.cro.ie/dataset/bf6f837d-0946-4c14-9a99-82cd6980c121">https://opendata.cro.ie/dataset/bf6f837d-0946-4c14-9a99-82cd6980c121</a></div>
+</div>
+<div id="ref-bolagsverket2026Bulk" class="csl-entry">
+<div class="csl-left-margin">[42] </div><div class="csl-right-inline">Bolagsverket, <span>«Värdefulla datamängder: bolagsverket_bulkfil.zip»</span>. 2026. Disponibile su: <a href="https://vardefulla-datamangder.bolagsverket.se/bolagsverket/bolagsverket_bulkfil.zip">https://vardefulla-datamangder.bolagsverket.se/bolagsverket/bolagsverket_bulkfil.zip</a></div>
+</div>
+<div id="ref-lvUR2026Register" class="csl-entry">
+<div class="csl-left-margin">[43] </div><div class="csl-right-inline">Latvijas Republikas Uzņēmumu reģistrs, <span>«Register of Enterprises (register.csv)»</span>. 2026. Disponibile su: <a href="https://data.gov.lv/dati/dataset/4de9697f-850b-45ec-8bba-61fa09ce932f">https://data.gov.lv/dati/dataset/4de9697f-850b-45ec-8bba-61fa09ce932f</a></div>
+</div>
+</div>
+
+
+</section>
+
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Torna in cima</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document"><h2 class="anchored quarto-appendix-heading">Note</h2>
+
+<ol>
+<li id="fn1"><p>«tramite API e download in blocco.» <span class="citation" data-cites="ue2023Reg138">[1], allegato, punto 5.2, lettera a)</span>↩︎</p></li>
+<li id="fn2"><p>«Die in der Durchführungsverordnung (EU) 2023/138 der Kommission unter Anhang 5. (UNTERNEHMEN UND EIGENTÜMERSCHAFT VON UNTERNEHMEN) genannten Datensätze werden kostenlos abgegeben.» <span class="citation" data-cites="bmj2024IWGFirmenbuch">[22, p. 2]</span>↩︎</p></li>
+<li id="fn3"><p>«La disponibilità dei servizi di estrazione dei dati è assicurata dal lunedì al venerdì, dalle ore 8 alle 18.» <span class="citation" data-cites="infocamere2026Istruzioni">[33, p. 4]</span>↩︎</p></li>
+<li id="fn4"><p>«Sia le API che l’operazione di download sono subordinati all’impostazione di criteri molto limitanti che non consentono la disponibilità dei dati coerentemente a quanto indicato nella direttiva Open Data e nel Regolamento HVD» <span class="citation" data-cites="agid2026VademecumHVD">[35, p. 16]</span>↩︎</p></li>
+<li id="fn5"><p>«definendo un set di parametri di ricerca opportunamente disegnato al fine di gestire i potenziali volumi di estrazione specialmente in modalità “download in blocco”» <span class="citation" data-cites="agid2023GuidaHVD">[39, p. 137]</span>↩︎</p></li>
+</ol>
+</section></div> ]]></description>
+  <category>Imprese</category>
+  <category>Dati e metodo</category>
+  <category>Europa e geopolitica</category>
+  <guid>https://paolovolterra.com/posts/2612_HVDImprese/</guid>
+  <pubDate>Sun, 13 Dec 2026 23:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Documenti della PA online: le modifiche devono lasciare traccia</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2612_DocumentiPATracciabilita/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -74,22 +398,22 @@
 <h2 data-number="8" class="anchored" data-anchor-id="riferimenti"><span class="header-section-number">8</span> Riferimenti</h2>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0">
 <div id="ref-italia2009Pubblicita" class="csl-entry">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Repubblica italiana, <span>«Legge 18 giugno 2009, n. 69. Articolo 32: Eliminazione degli sprechi relativi al mantenimento di documenti in forma cartacea»</span>. 2009. Consultato: 10 dicembre 2026. [Online]. Disponibile su: <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=32&amp;atto.codiceRedazionale=009G0069&amp;atto.dataPubblicazioneGazzetta=2009-06-19&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza">https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=32&amp;atto.codiceRedazionale=009G0069&amp;atto.dataPubblicazioneGazzetta=2009-06-19&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza</a></div>
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Repubblica italiana, <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=32&amp;atto.codiceRedazionale=009G0069&amp;atto.dataPubblicazioneGazzetta=2009-06-19&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza"><span>«Legge 18 giugno 2009, n. 69. Articolo 32: Eliminazione degli sprechi relativi al mantenimento di documenti in forma cartacea»</span></a>. 2009. Consultato: 10 dicembre 2026. [Online].</div>
 </div>
 <div id="ref-italia2013Trasparenza" class="csl-entry">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Repubblica italiana, <span>«Decreto legislativo 14 marzo 2013, n. 33. Articolo 6: Qualità delle informazioni»</span>. 2013. Consultato: 10 dicembre 2026. [Online]. Disponibile su: <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=6&amp;atto.codiceRedazionale=13G00076&amp;atto.dataPubblicazioneGazzetta=2013-04-05&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza">https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=6&amp;atto.codiceRedazionale=13G00076&amp;atto.dataPubblicazioneGazzetta=2013-04-05&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza</a></div>
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Repubblica italiana, <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=6&amp;atto.codiceRedazionale=13G00076&amp;atto.dataPubblicazioneGazzetta=2013-04-05&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza"><span>«Decreto legislativo 14 marzo 2013, n. 33. Articolo 6: Qualità delle informazioni»</span></a>. 2013. Consultato: 10 dicembre 2026. [Online].</div>
 </div>
 <div id="ref-agid2021Documenti" class="csl-entry">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Agenzia per l’Italia Digitale, <span>«Linee guida sulla formazione, gestione e conservazione dei documenti informatici»</span>. 2021. Consultato: 10 dicembre 2026. [Online]. Disponibile su: <a href="https://www.agid.gov.it/sites/agid/files/2024-06/Linee_guida_sul_documento_informatico.pdf">https://www.agid.gov.it/sites/agid/files/2024-06/Linee_guida_sul_documento_informatico.pdf</a></div>
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Agenzia per l’Italia Digitale, <a href="https://www.agid.gov.it/sites/agid/files/2024-06/Linee_guida_sul_documento_informatico.pdf"><span>«Linee guida sulla formazione, gestione e conservazione dei documenti informatici»</span></a>. 2021. Consultato: 10 dicembre 2026. [Online].</div>
 </div>
 <div id="ref-garante2026Pubblicazione" class="csl-entry">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Garante per la protezione dei dati personali, <span>«Provvedimento del 12 novembre 2026, registro n. 818, documento web n. 10323632»</span>. 2026. Consultato: 10 dicembre 2026. [Online]. Disponibile su: <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10323632">https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10323632</a></div>
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Garante per la protezione dei dati personali, <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10323632"><span>«Provvedimento del 12 novembre 2026, registro n. 818, documento web n. 10323632»</span></a>. 2026. Consultato: 10 dicembre 2026. [Online].</div>
 </div>
 <div id="ref-anac2023Data" class="csl-entry">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Autorità Nazionale Anticorruzione, <span>«Delibera n. 75 del 22 febbraio 2023: contratto di avvalimento, data certa e marcatura temporale»</span>. 2023. Consultato: 10 dicembre 2026. [Online]. Disponibile su: <a href="https://www.anticorruzione.it/documents/91439/586c7029-9acf-854a-485c-122de06087f5">https://www.anticorruzione.it/documents/91439/586c7029-9acf-854a-485c-122de06087f5</a></div>
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Autorità Nazionale Anticorruzione, <a href="https://www.anticorruzione.it/documents/91439/586c7029-9acf-854a-485c-122de06087f5"><span>«Delibera n. 75 del 22 febbraio 2023: contratto di avvalimento, data certa e marcatura temporale»</span></a>. 2023. Consultato: 10 dicembre 2026. [Online].</div>
 </div>
 <div id="ref-italia1990Accesso" class="csl-entry">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Repubblica italiana, <span>«Legge 7 agosto 1990, n. 241. Articolo 22: Definizioni e principi in materia di accesso»</span>. 1990. Consultato: 10 dicembre 2026. [Online]. Disponibile su: <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=22&amp;atto.codiceRedazionale=090G0294&amp;atto.dataPubblicazioneGazzetta=1990-08-18&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza">https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=22&amp;atto.codiceRedazionale=090G0294&amp;atto.dataPubblicazioneGazzetta=1990-08-18&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza</a></div>
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Repubblica italiana, <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=22&amp;atto.codiceRedazionale=090G0294&amp;atto.dataPubblicazioneGazzetta=1990-08-18&amp;dataVigenza=10%2F12%2F2026&amp;tipoDettaglio=singolavigenza"><span>«Legge 7 agosto 1990, n. 241. Articolo 22: Definizioni e principi in materia di accesso»</span></a>. 1990. Consultato: 10 dicembre 2026. [Online].</div>
 </div>
 </div>
 <hr>
@@ -122,7 +446,7 @@
   <title>Da ATECO 2007 ad ATECO 2025</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2612_AtecoTransizione/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -812,7 +1136,7 @@ Tabella&nbsp;4: Codici dell’aggiornamento 2022 di ATECO 2007 secondo la divisi
   <title>Immigrati nell’artigianato italiano</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_ArtigianiImmigrati/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -1332,7 +1656,7 @@ Repubblica Italiana, <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:sta
   <title>Le imprese femminili in Italia</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_ImpreseFemminili/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -1859,7 +2183,7 @@ Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_pjangroup
   <title>Dalla bibliografia di un paper a un dossier di citazioni</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_zlbZotPushEsempio/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -2250,7 +2574,7 @@ font-style: inherit;">](&lt;zotero://open-pdf/library/items/YST2S4T7?page=4&amp;
   <title>zlb e ZotPush: la ricerca dentro e fuori da Zotero</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_zlbZotPush/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -2404,7 +2728,7 @@ font-style: inherit;">}</span></span></code></pre></div></div>
   <title>Quanto pesano micro, piccole, medie e grandi imprese</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_DimensioneImprese/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -4112,7 +4436,7 @@ P. Volterra, <a href="https://doi.org/10.5281/zenodo.22803986">«Politica indust
   <title>Chi esporta in Italia</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_ChiEsportaItalia/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -4775,7 +5099,7 @@ Figura&nbsp;10: Origine nelle branche italiane dei servizi del valore aggiunto a
   <title>Come leggere il Rapporto sulla concorrenza in Italia</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_GuidaConcorrenza/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -8423,7 +8747,7 @@ S. Calligaris, M. Chaves, C. Criscuolo, J. De Lyon, A. Greppi, e O. Pallanch, «
   <title>Convergenza dei margini fra settori: quanto dipende dagli anni scelti</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_ConvergenzaMargini/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -8771,7 +9095,7 @@ Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/de
   <title>Molte, piccole, sottofinanziate: il credito alle microimprese</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2611_CreditoMicroimprese2026/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -9242,7 +9566,7 @@ S. Holton e F. McCann, <a href="https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2
   <title>Servono ancora gli sportelli fisici? Aggiornamento sui pagamenti</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2610_PagamentiDigitali/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -9528,7 +9852,7 @@ Tabella&nbsp;2: Numeri riportati dalla stampa e dati ufficiali. Fonte: <span cla
   <title>Auto, Germania e Cina: il sorpasso nei dati del commercio estero</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2610_AutoGermaniaCina/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -9649,7 +9973,7 @@ Figura&nbsp;3: Automobili per tipo di motore, gennaio–agosto 2026, milioni di 
   <title>Censimento permanente delle imprese 2025: le fonti di finanziamento, a confronto con BACH</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2610_CensimentoImpreseFinanza/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -11639,7 +11963,7 @@ Figura&nbsp;3: Automobili per tipo di motore, gennaio–agosto 2026, milioni di 
   <title>La Valutazione di Impatto Generazionale</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2610_ImpattoGenerazionale/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -11859,7 +12183,7 @@ Comune di Parma, <a href="https://www.comune.parma.it/it/novita/notizie/lo-youth
   <title>ISTAT 161_267 — analisi esplorativa dei risultati economici delle imprese</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2610_IstatSbsnazEDA/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -13356,7 +13680,7 @@ Comune di Parma, <a href="https://www.comune.parma.it/it/novita/notizie/lo-youth
   <title>BACH — analisi esplorativa dei bilanci aggregati delle imprese europee</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2610_BachEDA/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -14485,7 +14809,7 @@ Comune di Parma, <a href="https://www.comune.parma.it/it/novita/notizie/lo-youth
   <title>Eurostat sbs_ovw_act — analisi esplorativa delle statistiche strutturali sulle imprese</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2610_EurostatSbsEDA/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -15594,7 +15918,7 @@ Comune di Parma, <a href="https://www.comune.parma.it/it/novita/notizie/lo-youth
   <title>Addizionalità del credito garantito alle imprese</title>
   <dc:creator>Paolo Volterra</dc:creator>
   <link>https://paolovolterra.com/posts/2612_Addizionalita/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -15967,556 +16291,6 @@ G. Ursino, «Fondo di Garanzia. Più coperture dove servono: i dati supportano l
   <category>Mezzogiorno e territori</category>
   <guid>https://paolovolterra.com/posts/2612_Addizionalita/</guid>
   <pubDate>Mon, 12 Oct 2026 22:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>La catena continua 2016-2026: registro delle evidenze per arco</title>
-  <dc:creator>Paolo Volterra</dc:creator>
-  <link>https://paolovolterra.com/posts/2610_CatenaContinua/</link>
-  <description><![CDATA[
-
-
-
-
-<p>Il notebook sul ciclo 2021-2023 ha testato gli archi della catena su due finestre fisse. Qui la stessa verifica scorre trimestre per trimestre dal 2016 all’ultimo dato disponibile, come se ogni trimestre fosse una nuova pubblicazione: per ogni arco si stima il modello con i soli dati precedenti, si prevede il trimestre e si registra se l’arco ha avuto ragione. Il risultato è un registro delle evidenze che si allunga nel tempo: mostra quando un arco guadagna o perde capacità predittiva, se il segno del legame resta quello atteso e dove gli scostamenti si propagano da un arco al successivo.</p>
-<p>Il registro segue la governance dell’hub: per ogni arco conserva origine, destinazione, segno, ultimo test e guadagno predittivo; lo stato suggerito non sostituisce la decisione dell’autore.</p>
-<p>Limiti, comuni al notebook sul ciclo: dati nell’ultima versione pubblicata e non in tempo reale; tempo economico e non tempo di pubblicazione; precedenza predittiva e non causalità strutturale.</p>
-<section id="il-registro-una-riga-per-arco-e-trimestre" class="level2">
-<h2 class="anchored" data-anchor-id="il-registro-una-riga-per-arco-e-trimestre">Il registro: una riga per arco e trimestre</h2>
-<p>Per ogni trimestre dal 2016 e per ogni arco:</p>
-<ul>
-<li><p>si stimano, con i soli trimestri precedenti (dal 1999 o dal primo disponibile, esclusi 2020T1–2021T2), il benchmark sui due ritardi della variabile a valle e il modello che aggiunge due ritardi della variabile a monte;</p></li>
-<li><p>il <strong>contributo dell’arco</strong> è la differenza fra le due previsioni; l’<strong>errore del benchmark</strong> è la parte del dato che il benchmark non ha previsto;</p></li>
-<li><p>l’arco <strong>conferma</strong> se il suo contributo va nella stessa direzione dell’errore del benchmark, <strong>smentisce</strong> se va nella direzione opposta, dà un <strong>segnale debole</strong> se il contributo è inferiore a un decimo della deviazione standard della variabile a valle.</p></li>
-</ul>
-<p>Sono esclusi dal giudizio i trimestri della pandemia (2020T1–2021T2) e i due successivi (2021T3–2021T4), nei quali i ritardi usati come regressori cadono ancora nella pandemia: senza questa esclusione un solo trimestre di rimbalzo domina l’evidenza di dieci anni.</p>
-<p>Il prodotto fra contributo ed errore, moltiplicato per due, è esattamente il contributo del trimestre alla statistica di Clark–West: il registro scompone quel test nel tempo. Il registro completo è salvato in <code>registro_evidenze_archi.csv</code> con la data di esecuzione; ogni nuova esecuzione aggiunge le sue righe a quelle delle precedenti (un’esecuzione ripetuta nello stesso giorno sostituisce quella del giorno), così che le evidenze calcolate con dati aggiornati restino confrontabili con quelle passate.</p>
-<div id="0e622b93" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-execution_count="2">
-<div class="cell-output cell-output-display">
-<style type="text/css">
-</style>
-
-<table id="T_b1a54" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_b1a54_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Arco</th>
-<th id="T_b1a54_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">segnale debole</th>
-<th id="T_b1a54_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">conferma</th>
-<th id="T_b1a54_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">smentisce</th>
-<th id="T_b1a54_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">pandemia, fuori modello</th>
-<th id="T_b1a54_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">ritardi nella pandemia, fuori modello</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td id="T_b1a54_row0_col0" class="data row0 col0">prezzi → reddito reale</td>
-<td id="T_b1a54_row0_col1" class="data row0 col1">25</td>
-<td id="T_b1a54_row0_col2" class="data row0 col2">3</td>
-<td id="T_b1a54_row0_col3" class="data row0 col3">5</td>
-<td id="T_b1a54_row0_col4" class="data row0 col4">6</td>
-<td id="T_b1a54_row0_col5" class="data row0 col5">2</td>
-</tr>
-<tr class="even">
-<td id="T_b1a54_row1_col0" class="data row1 col0">prezzi → fiducia</td>
-<td id="T_b1a54_row1_col1" class="data row1 col1">11</td>
-<td id="T_b1a54_row1_col2" class="data row1 col2">10</td>
-<td id="T_b1a54_row1_col3" class="data row1 col3">13</td>
-<td id="T_b1a54_row1_col4" class="data row1 col4">3</td>
-<td id="T_b1a54_row1_col5" class="data row1 col5">2</td>
-</tr>
-<tr class="odd">
-<td id="T_b1a54_row2_col0" class="data row2 col0">reddito reale → consumi</td>
-<td id="T_b1a54_row2_col1" class="data row2 col1">23</td>
-<td id="T_b1a54_row2_col2" class="data row2 col2">5</td>
-<td id="T_b1a54_row2_col3" class="data row2 col3">6</td>
-<td id="T_b1a54_row2_col4" class="data row2 col4">6</td>
-<td id="T_b1a54_row2_col5" class="data row2 col5">2</td>
-</tr>
-<tr class="even">
-<td id="T_b1a54_row3_col0" class="data row3 col0">fiducia → consumi</td>
-<td id="T_b1a54_row3_col1" class="data row3 col1">26</td>
-<td id="T_b1a54_row3_col2" class="data row3 col2">3</td>
-<td id="T_b1a54_row3_col3" class="data row3 col3">5</td>
-<td id="T_b1a54_row3_col4" class="data row3 col4">4</td>
-<td id="T_b1a54_row3_col5" class="data row3 col5">2</td>
-</tr>
-<tr class="odd">
-<td id="T_b1a54_row4_col0" class="data row4 col0">tasso → credito al consumo</td>
-<td id="T_b1a54_row4_col1" class="data row4 col1">28</td>
-<td id="T_b1a54_row4_col2" class="data row4 col2">3</td>
-<td id="T_b1a54_row4_col3" class="data row4 col3">3</td>
-<td id="T_b1a54_row4_col4" class="data row4 col4">6</td>
-<td id="T_b1a54_row4_col5" class="data row4 col5">2</td>
-</tr>
-<tr class="even">
-<td id="T_b1a54_row5_col0" class="data row5 col0">credito al consumo → consumi</td>
-<td id="T_b1a54_row5_col1" class="data row5 col1">32</td>
-<td id="T_b1a54_row5_col2" class="data row5 col2">1</td>
-<td id="T_b1a54_row5_col3" class="data row5 col3">1</td>
-<td id="T_b1a54_row5_col4" class="data row5 col4">6</td>
-<td id="T_b1a54_row5_col5" class="data row5 col5">2</td>
-</tr>
-<tr class="odd">
-<td id="T_b1a54_row6_col0" class="data row6 col0">consumi → PIL</td>
-<td id="T_b1a54_row6_col1" class="data row6 col1">20</td>
-<td id="T_b1a54_row6_col2" class="data row6 col2">8</td>
-<td id="T_b1a54_row6_col3" class="data row6 col3">6</td>
-<td id="T_b1a54_row6_col4" class="data row6 col4">6</td>
-<td id="T_b1a54_row6_col5" class="data row6 col5">2</td>
-</tr>
-<tr class="even">
-<td id="T_b1a54_row7_col0" class="data row7 col0">vendite al dettaglio → produzione</td>
-<td id="T_b1a54_row7_col1" class="data row7 col1">16</td>
-<td id="T_b1a54_row7_col2" class="data row7 col2">10</td>
-<td id="T_b1a54_row7_col3" class="data row7 col3">8</td>
-<td id="T_b1a54_row7_col4" class="data row7 col4">6</td>
-<td id="T_b1a54_row7_col5" class="data row7 col5">2</td>
-</tr>
-<tr class="odd">
-<td id="T_b1a54_row8_col0" class="data row8 col0">esportazioni → produzione</td>
-<td id="T_b1a54_row8_col1" class="data row8 col1">9</td>
-<td id="T_b1a54_row8_col2" class="data row8 col2">18</td>
-<td id="T_b1a54_row8_col3" class="data row8 col3">7</td>
-<td id="T_b1a54_row8_col4" class="data row8 col4">6</td>
-<td id="T_b1a54_row8_col5" class="data row8 col5">2</td>
-</tr>
-<tr class="even">
-<td id="T_b1a54_row9_col0" class="data row9 col0">PIL → disoccupazione (Okun)</td>
-<td id="T_b1a54_row9_col1" class="data row9 col1">19</td>
-<td id="T_b1a54_row9_col2" class="data row9 col2">11</td>
-<td id="T_b1a54_row9_col3" class="data row9 col3">4</td>
-<td id="T_b1a54_row9_col4" class="data row9 col4">6</td>
-<td id="T_b1a54_row9_col5" class="data row9 col5">2</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="cell-output cell-output-display cell-output-markdown">
-<p><em>In parole semplici:</em> il registro contiene 414 righe, una per arco e trimestre dal 2016 all’ultimo dato. Nei trimestri valutabili l’arco conferma 72 volte, smentisce 58 volte e dà un segnale troppo debole per giudicare 209 volte. Il file del registro conserva 1 esecuzione, l’ultima del 2026-10-13.</p>
-</div>
-</div>
-</section>
-<section id="mappa-delle-evidenze" class="level2">
-<h2 class="anchored" data-anchor-id="mappa-delle-evidenze">Mappa delle evidenze</h2>
-<p>Le righe seguono l’ordine della catena, dai prezzi al lavoro. Uno scostamento che si propaga lungo la catena appare come una sequenza di celle verdi che scende da un arco al successivo nei trimestri seguenti.</p>
-<div id="56b0f4b5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-execution_count="3">
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://paolovolterra.com/posts/2610_CatenaContinua/index_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display cell-output-markdown">
-<p><em>In parole semplici:</em> ogni riga è un arco della catena, ogni colonna un trimestre. L’arco che conferma più spesso, quando dà un segnale, è PIL → disoccupazione (Okun) (73% dei casi); quello che conferma meno spesso è prezzi → reddito reale (38%), considerando solo gli archi con almeno otto trimestri di segnale. Un arco utile mostra lunghe sequenze verdi; un arco senza contenuto alterna verde e rosso come una moneta.</p>
-</div>
-</div>
-</section>
-<section id="evidenza-cumulata-quando-un-arco-guadagna-o-perde" class="level2">
-<h2 class="anchored" data-anchor-id="evidenza-cumulata-quando-un-arco-guadagna-o-perde">Evidenza cumulata: quando un arco guadagna o perde</h2>
-<p>La somma progressiva dei contributi trimestrali alla statistica di Clark–West mostra in quali periodi l’arco ha accumulato evidenza e in quali l’ha persa. È lo strumento per «aggiustare il tiro»: un tratto in salita dopo un tratto piatto segnala un arco che diventa rilevante in certe fasi del ciclo; un tratto in discesa segnala un cambiamento del legame o un errore di specificazione. La fascia gialla è il ciclo dei prezzi 2021-2023, quella grigia la pandemia.</p>
-<div id="951ec415" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://paolovolterra.com/posts/2610_CatenaContinua/index_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display cell-output-markdown">
-<p><em>In parole semplici:</em> una linea che sale indica un arco che, trimestre dopo trimestre, migliora la previsione; una linea che scende indica un arco che la peggiora. A fine periodo l’evidenza cumulata è positiva per 6 archi su 10, soprattutto esportazioni → produzione, prezzi → fiducia, PIL → disoccupazione (Okun).</p>
-</div>
-</div>
-</section>
-<section id="il-segno-del-legame-nel-tempo" class="level2">
-<h2 class="anchored" data-anchor-id="il-segno-del-legame-nel-tempo">Il segno del legame nel tempo</h2>
-<p>Oltre alla capacità predittiva conta la direzione: un arco che prevede bene ma con il segno opposto a quello della teoria va riformulato, non confermato. La somma dei coefficienti sui due ritardi della variabile a monte, stimata con i soli dati precedenti a ogni trimestre, indica la direzione e l’intensità del legame e come cambiano quando arrivano nuovi dati.</p>
-<div id="1d121539" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-execution_count="5">
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://paolovolterra.com/posts/2610_CatenaContinua/index_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<style type="text/css">
-</style>
-
-<table id="T_01253" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_01253_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Arco</th>
-<th id="T_01253_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Segno atteso</th>
-<th id="T_01253_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Somma coeff. 2016T1</th>
-<th id="T_01253_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Somma coeff. ultimo</th>
-<th id="T_01253_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Trimestri con segno coerente (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td id="T_01253_row0_col0" class="data row0 col0">prezzi → reddito reale</td>
-<td id="T_01253_row0_col1" class="data row0 col1">−</td>
-<td id="T_01253_row0_col2" class="data row0 col2">-0.20</td>
-<td id="T_01253_row0_col3" class="data row0 col3">0.01</td>
-<td id="T_01253_row0_col4" class="data row0 col4">90.91</td>
-</tr>
-<tr class="even">
-<td id="T_01253_row1_col0" class="data row1 col0">prezzi → fiducia</td>
-<td id="T_01253_row1_col1" class="data row1 col1">−</td>
-<td id="T_01253_row1_col2" class="data row1 col2">-0.75</td>
-<td id="T_01253_row1_col3" class="data row1 col3">-0.02</td>
-<td id="T_01253_row1_col4" class="data row1 col4">91.18</td>
-</tr>
-<tr class="odd">
-<td id="T_01253_row2_col0" class="data row2 col0">reddito reale → consumi</td>
-<td id="T_01253_row2_col1" class="data row2 col1">+</td>
-<td id="T_01253_row2_col2" class="data row2 col2">0.07</td>
-<td id="T_01253_row2_col3" class="data row2 col3">0.13</td>
-<td id="T_01253_row2_col4" class="data row2 col4">100.00</td>
-</tr>
-<tr class="even">
-<td id="T_01253_row3_col0" class="data row3 col0">fiducia → consumi</td>
-<td id="T_01253_row3_col1" class="data row3 col1">+</td>
-<td id="T_01253_row3_col2" class="data row3 col2">0.03</td>
-<td id="T_01253_row3_col3" class="data row3 col3">-0.00</td>
-<td id="T_01253_row3_col4" class="data row3 col4">61.76</td>
-</tr>
-<tr class="odd">
-<td id="T_01253_row4_col0" class="data row4 col0">tasso → credito al consumo</td>
-<td id="T_01253_row4_col1" class="data row4 col1">−</td>
-<td id="T_01253_row4_col2" class="data row4 col2">-1.08</td>
-<td id="T_01253_row4_col3" class="data row4 col3">-0.97</td>
-<td id="T_01253_row4_col4" class="data row4 col4">100.00</td>
-</tr>
-<tr class="even">
-<td id="T_01253_row5_col0" class="data row5 col0">credito al consumo → consumi</td>
-<td id="T_01253_row5_col1" class="data row5 col1">+</td>
-<td id="T_01253_row5_col2" class="data row5 col2">0.00</td>
-<td id="T_01253_row5_col3" class="data row5 col3">0.01</td>
-<td id="T_01253_row5_col4" class="data row5 col4">100.00</td>
-</tr>
-<tr class="odd">
-<td id="T_01253_row6_col0" class="data row6 col0">consumi → PIL</td>
-<td id="T_01253_row6_col1" class="data row6 col1">+</td>
-<td id="T_01253_row6_col2" class="data row6 col2">0.54</td>
-<td id="T_01253_row6_col3" class="data row6 col3">0.27</td>
-<td id="T_01253_row6_col4" class="data row6 col4">100.00</td>
-</tr>
-<tr class="even">
-<td id="T_01253_row7_col0" class="data row7 col0">vendite al dettaglio → produzione</td>
-<td id="T_01253_row7_col1" class="data row7 col1">+</td>
-<td id="T_01253_row7_col2" class="data row7 col2">1.15</td>
-<td id="T_01253_row7_col3" class="data row7 col3">0.42</td>
-<td id="T_01253_row7_col4" class="data row7 col4">100.00</td>
-</tr>
-<tr class="odd">
-<td id="T_01253_row8_col0" class="data row8 col0">esportazioni → produzione</td>
-<td id="T_01253_row8_col1" class="data row8 col1">+</td>
-<td id="T_01253_row8_col2" class="data row8 col2">0.04</td>
-<td id="T_01253_row8_col3" class="data row8 col3">0.05</td>
-<td id="T_01253_row8_col4" class="data row8 col4">100.00</td>
-</tr>
-<tr class="even">
-<td id="T_01253_row9_col0" class="data row9 col0">PIL → disoccupazione (Okun)</td>
-<td id="T_01253_row9_col1" class="data row9 col1">−</td>
-<td id="T_01253_row9_col2" class="data row9 col2">-0.11</td>
-<td id="T_01253_row9_col3" class="data row9 col3">-0.15</td>
-<td id="T_01253_row9_col4" class="data row9 col4">100.00</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="cell-output cell-output-display cell-output-markdown">
-<p><em>In parole semplici:</em> i grafici mostrano come cambia nel tempo la stima dell’effetto complessivo della variabile a monte. Tutti gli archi mantengono il segno atteso per la maggior parte del periodo.</p>
-</div>
-</div>
-</section>
-<section id="propagazioni-lungo-la-catena" class="level2">
-<h2 class="anchored" data-anchor-id="propagazioni-lungo-la-catena">Propagazioni lungo la catena</h2>
-<p>Una propagazione è registrata quando un arco conferma in un trimestre e l’arco successivo della stessa catena conferma nello stesso trimestre o nei due seguenti; la ricerca prosegue finché la sequenza non si interrompe. Le catene considerate sono quelle del circuito della domanda interna (via reddito reale e via fiducia), dai prezzi al lavoro. Un episodio è un indizio di trasmissione, non una prova: con molti archi e molti trimestri alcune sequenze si formano per caso.</p>
-<div id="ba2756b5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-execution_count="6">
-<div class="cell-output cell-output-display">
-<style type="text/css">
-</style>
-
-<table id="T_6803d" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_6803d_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Catena</th>
-<th id="T_6803d_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Inizio</th>
-<th id="T_6803d_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Fine</th>
-<th id="T_6803d_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Archi confermati in sequenza</th>
-<th id="T_6803d_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Percorso</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td id="T_6803d_row0_col0" class="data row0 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row0_col1" class="data row0 col1">2017Q2</td>
-<td id="T_6803d_row0_col2" class="data row0 col2">2018Q2</td>
-<td id="T_6803d_row0_col3" class="data row0 col3">4</td>
-<td id="T_6803d_row0_col4" class="data row0 col4">prezzi → fiducia ⇒ fiducia → consumi ⇒ consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row1_col0" class="data row1 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row1_col1" class="data row1 col1">2017Q4</td>
-<td id="T_6803d_row1_col2" class="data row1 col2">2018Q2</td>
-<td id="T_6803d_row1_col3" class="data row1 col3">4</td>
-<td id="T_6803d_row1_col4" class="data row1 col4">prezzi → reddito reale ⇒ reddito reale → consumi ⇒ consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row2_col0" class="data row2 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row2_col1" class="data row2 col1">2017Q4</td>
-<td id="T_6803d_row2_col2" class="data row2 col2">2018Q2</td>
-<td id="T_6803d_row2_col3" class="data row2 col3">4</td>
-<td id="T_6803d_row2_col4" class="data row2 col4">prezzi → fiducia ⇒ fiducia → consumi ⇒ consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row3_col0" class="data row3 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row3_col1" class="data row3 col1">2016Q2</td>
-<td id="T_6803d_row3_col2" class="data row3 col2">2016Q4</td>
-<td id="T_6803d_row3_col3" class="data row3 col3">3</td>
-<td id="T_6803d_row3_col4" class="data row3 col4">fiducia → consumi ⇒ consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row4_col0" class="data row4 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row4_col1" class="data row4 col1">2017Q4</td>
-<td id="T_6803d_row4_col2" class="data row4 col2">2018Q2</td>
-<td id="T_6803d_row4_col3" class="data row4 col3">3</td>
-<td id="T_6803d_row4_col4" class="data row4 col4">fiducia → consumi ⇒ consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row5_col0" class="data row5 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row5_col1" class="data row5 col1">2018Q1</td>
-<td id="T_6803d_row5_col2" class="data row5 col2">2018Q2</td>
-<td id="T_6803d_row5_col3" class="data row5 col3">3</td>
-<td id="T_6803d_row5_col4" class="data row5 col4">reddito reale → consumi ⇒ consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row6_col0" class="data row6 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row6_col1" class="data row6 col1">2018Q2</td>
-<td id="T_6803d_row6_col2" class="data row6 col2">2018Q2</td>
-<td id="T_6803d_row6_col3" class="data row6 col3">3</td>
-<td id="T_6803d_row6_col4" class="data row6 col4">fiducia → consumi ⇒ consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row7_col0" class="data row7 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row7_col1" class="data row7 col1">2016Q4</td>
-<td id="T_6803d_row7_col2" class="data row7 col2">2016Q4</td>
-<td id="T_6803d_row7_col3" class="data row7 col3">2</td>
-<td id="T_6803d_row7_col4" class="data row7 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row8_col0" class="data row8 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row8_col1" class="data row8 col1">2016Q4</td>
-<td id="T_6803d_row8_col2" class="data row8 col2">2016Q4</td>
-<td id="T_6803d_row8_col3" class="data row8 col3">2</td>
-<td id="T_6803d_row8_col4" class="data row8 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row9_col0" class="data row9 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row9_col1" class="data row9 col1">2018Q2</td>
-<td id="T_6803d_row9_col2" class="data row9 col2">2018Q2</td>
-<td id="T_6803d_row9_col3" class="data row9 col3">2</td>
-<td id="T_6803d_row9_col4" class="data row9 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row10_col0" class="data row10 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row10_col1" class="data row10 col1">2018Q2</td>
-<td id="T_6803d_row10_col2" class="data row10 col2">2018Q2</td>
-<td id="T_6803d_row10_col3" class="data row10 col3">2</td>
-<td id="T_6803d_row10_col4" class="data row10 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row11_col0" class="data row11 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row11_col1" class="data row11 col1">2019Q4</td>
-<td id="T_6803d_row11_col2" class="data row11 col2">2019Q4</td>
-<td id="T_6803d_row11_col3" class="data row11 col3">2</td>
-<td id="T_6803d_row11_col4" class="data row11 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row12_col0" class="data row12 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row12_col1" class="data row12 col1">2019Q4</td>
-<td id="T_6803d_row12_col2" class="data row12 col2">2019Q4</td>
-<td id="T_6803d_row12_col3" class="data row12 col3">2</td>
-<td id="T_6803d_row12_col4" class="data row12 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row13_col0" class="data row13 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row13_col1" class="data row13 col1">2022Q1</td>
-<td id="T_6803d_row13_col2" class="data row13 col2">2022Q3</td>
-<td id="T_6803d_row13_col3" class="data row13 col3">2</td>
-<td id="T_6803d_row13_col4" class="data row13 col4">prezzi → reddito reale ⇒ reddito reale → consumi</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row14_col0" class="data row14 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row14_col1" class="data row14 col1">2022Q1</td>
-<td id="T_6803d_row14_col2" class="data row14 col2">2022Q1</td>
-<td id="T_6803d_row14_col3" class="data row14 col3">2</td>
-<td id="T_6803d_row14_col4" class="data row14 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row15_col0" class="data row15 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row15_col1" class="data row15 col1">2022Q1</td>
-<td id="T_6803d_row15_col2" class="data row15 col2">2022Q1</td>
-<td id="T_6803d_row15_col3" class="data row15 col3">2</td>
-<td id="T_6803d_row15_col4" class="data row15 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row16_col0" class="data row16 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row16_col1" class="data row16 col1">2024Q1</td>
-<td id="T_6803d_row16_col2" class="data row16 col2">2024Q1</td>
-<td id="T_6803d_row16_col3" class="data row16 col3">2</td>
-<td id="T_6803d_row16_col4" class="data row16 col4">reddito reale → consumi ⇒ consumi → PIL</td>
-</tr>
-<tr class="even">
-<td id="T_6803d_row17_col0" class="data row17 col0">prezzi → reddito → consumi → PIL → lavoro</td>
-<td id="T_6803d_row17_col1" class="data row17 col1">2024Q2</td>
-<td id="T_6803d_row17_col2" class="data row17 col2">2024Q4</td>
-<td id="T_6803d_row17_col3" class="data row17 col3">2</td>
-<td id="T_6803d_row17_col4" class="data row17 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-<tr class="odd">
-<td id="T_6803d_row18_col0" class="data row18 col0">prezzi → fiducia → consumi → PIL → lavoro</td>
-<td id="T_6803d_row18_col1" class="data row18 col1">2024Q2</td>
-<td id="T_6803d_row18_col2" class="data row18 col2">2024Q4</td>
-<td id="T_6803d_row18_col3" class="data row18 col3">2</td>
-<td id="T_6803d_row18_col4" class="data row18 col4">consumi → PIL ⇒ PIL → disoccupazione (Okun)</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="cell-output cell-output-display cell-output-markdown">
-<p><em>In parole semplici:</em> la tabella elenca i trimestri in cui un arco ha avuto ragione e, entro i due trimestri successivi, anche l’arco seguente della catena. Gli episodi trovati sono 19; la propagazione più lunga attraversa 4 archi consecutivi.</p>
-</div>
-</div>
-</section>
-<section id="stato-suggerito-per-arco" class="level2">
-<h2 class="anchored" data-anchor-id="stato-suggerito-per-arco">Stato suggerito per arco</h2>
-<p>Il registro si riassume in uno stato per arco, con le categorie della governance dell’hub. La regola è dichiarata: «sostenuta» se il test di Clark–West sull’intero periodo 2016-oggi ha p-value sotto 0,10 e il segno attuale è quello atteso; «contestata» se prevede ma con segno opposto; «condizionata» se il contenuto predittivo compare solo negli ultimi dodici trimestri; altrimenti resta «proposta». I trimestri della pandemia e i due successivi sono esclusi.</p>
-<div id="819fef64" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;jupyter&quot;,&quot;value&quot;:{&quot;source_hidden&quot;:true}}" data-execution_count="7">
-<div class="cell-output cell-output-display">
-<style type="text/css">
-</style>
-
-<table id="T_4c656" class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th id="T_4c656_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Arco</th>
-<th id="T_4c656_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">p Clark–West 2016-oggi</th>
-<th id="T_4c656_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">p Clark–West ultimi 12 trim.</th>
-<th id="T_4c656_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Segno attuale coerente</th>
-<th id="T_4c656_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Ultimo trimestre</th>
-<th id="T_4c656_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">Stato suggerito</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td id="T_4c656_row0_col0" class="data row0 col0">prezzi → reddito reale</td>
-<td id="T_4c656_row0_col1" class="data row0 col1">0.830</td>
-<td id="T_4c656_row0_col2" class="data row0 col2">0.687</td>
-<td id="T_4c656_row0_col3" class="data row0 col3">no</td>
-<td id="T_4c656_row0_col4" class="data row0 col4">2026Q1</td>
-<td id="T_4c656_row0_col5" class="data row0 col5">proposta</td>
-</tr>
-<tr class="even">
-<td id="T_4c656_row1_col0" class="data row1 col0">prezzi → fiducia</td>
-<td id="T_4c656_row1_col1" class="data row1 col1">0.418</td>
-<td id="T_4c656_row1_col2" class="data row1 col2">0.273</td>
-<td id="T_4c656_row1_col3" class="data row1 col3">sì</td>
-<td id="T_4c656_row1_col4" class="data row1 col4">2026Q2</td>
-<td id="T_4c656_row1_col5" class="data row1 col5">proposta</td>
-</tr>
-<tr class="odd">
-<td id="T_4c656_row2_col0" class="data row2 col0">reddito reale → consumi</td>
-<td id="T_4c656_row2_col1" class="data row2 col1">0.417</td>
-<td id="T_4c656_row2_col2" class="data row2 col2">0.442</td>
-<td id="T_4c656_row2_col3" class="data row2 col3">sì</td>
-<td id="T_4c656_row2_col4" class="data row2 col4">2026Q2</td>
-<td id="T_4c656_row2_col5" class="data row2 col5">proposta</td>
-</tr>
-<tr class="even">
-<td id="T_4c656_row3_col0" class="data row3 col0">fiducia → consumi</td>
-<td id="T_4c656_row3_col1" class="data row3 col1">0.981</td>
-<td id="T_4c656_row3_col2" class="data row3 col2">0.799</td>
-<td id="T_4c656_row3_col3" class="data row3 col3">no</td>
-<td id="T_4c656_row3_col4" class="data row3 col4">2026Q2</td>
-<td id="T_4c656_row3_col5" class="data row3 col5">proposta</td>
-</tr>
-<tr class="odd">
-<td id="T_4c656_row4_col0" class="data row4 col0">tasso → credito al consumo</td>
-<td id="T_4c656_row4_col1" class="data row4 col1">0.363</td>
-<td id="T_4c656_row4_col2" class="data row4 col2">0.167</td>
-<td id="T_4c656_row4_col3" class="data row4 col3">sì</td>
-<td id="T_4c656_row4_col4" class="data row4 col4">2026Q2</td>
-<td id="T_4c656_row4_col5" class="data row4 col5">proposta</td>
-</tr>
-<tr class="even">
-<td id="T_4c656_row5_col0" class="data row5 col0">credito al consumo → consumi</td>
-<td id="T_4c656_row5_col1" class="data row5 col1">0.810</td>
-<td id="T_4c656_row5_col2" class="data row5 col2">0.747</td>
-<td id="T_4c656_row5_col3" class="data row5 col3">sì</td>
-<td id="T_4c656_row5_col4" class="data row5 col4">2026Q2</td>
-<td id="T_4c656_row5_col5" class="data row5 col5">proposta</td>
-</tr>
-<tr class="odd">
-<td id="T_4c656_row6_col0" class="data row6 col0">consumi → PIL</td>
-<td id="T_4c656_row6_col1" class="data row6 col1">0.768</td>
-<td id="T_4c656_row6_col2" class="data row6 col2">0.414</td>
-<td id="T_4c656_row6_col3" class="data row6 col3">sì</td>
-<td id="T_4c656_row6_col4" class="data row6 col4">2026Q2</td>
-<td id="T_4c656_row6_col5" class="data row6 col5">proposta</td>
-</tr>
-<tr class="even">
-<td id="T_4c656_row7_col0" class="data row7 col0">vendite al dettaglio → produzione</td>
-<td id="T_4c656_row7_col1" class="data row7 col1">0.387</td>
-<td id="T_4c656_row7_col2" class="data row7 col2">0.094</td>
-<td id="T_4c656_row7_col3" class="data row7 col3">sì</td>
-<td id="T_4c656_row7_col4" class="data row7 col4">2026Q2</td>
-<td id="T_4c656_row7_col5" class="data row7 col5">condizionata</td>
-</tr>
-<tr class="odd">
-<td id="T_4c656_row8_col0" class="data row8 col0">esportazioni → produzione</td>
-<td id="T_4c656_row8_col1" class="data row8 col1">0.004</td>
-<td id="T_4c656_row8_col2" class="data row8 col2">0.067</td>
-<td id="T_4c656_row8_col3" class="data row8 col3">sì</td>
-<td id="T_4c656_row8_col4" class="data row8 col4">2026Q2</td>
-<td id="T_4c656_row8_col5" class="data row8 col5">sostenuta</td>
-</tr>
-<tr class="even">
-<td id="T_4c656_row9_col0" class="data row9 col0">PIL → disoccupazione (Okun)</td>
-<td id="T_4c656_row9_col1" class="data row9 col1">0.064</td>
-<td id="T_4c656_row9_col2" class="data row9 col2">0.418</td>
-<td id="T_4c656_row9_col3" class="data row9 col3">sì</td>
-<td id="T_4c656_row9_col4" class="data row9 col4">2026Q2</td>
-<td id="T_4c656_row9_col5" class="data row9 col5">sostenuta</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="cell-output cell-output-display cell-output-markdown">
-<p><em>In parole semplici:</em> su 10 archi, 2 hanno contenuto predittivo sull’intero periodo 2016-oggi con il segno atteso. Lo stato è un suggerimento: diventa ufficiale nell’hub solo con la decisione dell’autore, che resta registrata con data e motivazione.</p>
-</div>
-</div>
-</section>
-<section id="come-si-usa-il-registro" class="level2">
-<h2 class="anchored" data-anchor-id="come-si-usa-il-registro">Come si usa il registro</h2>
-<ul>
-<li><p>A ogni nuova pubblicazione si riesegue il notebook: il registro aggiunge le righe dei nuovi trimestri e ricalcola le precedenti con i dati rivisti; il confronto fra due esecuzioni mostra quanto le revisioni cambiano le evidenze.</p></li>
-<li><p>Un arco che passa da «proposta» a «condizionata» o «sostenuta», o che cambia segno, è un candidato a revisione nell’hub, con formulazione precedente, nuova formulazione, data ed evidenza.</p></li>
-<li><p>I limiti restano quelli dei test sul ciclo: dati rivisti, test un arco alla volta, nessuna identificazione causale. Il passo successivo è stimare insieme i termini di ciascuna formula e usare i dati delle versioni storiche.</p></li>
-</ul>
-
-
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Torna in cima</a><!-- vedi-anche:start -->
-<section id="vedi-anche" aria-labelledby="vedi-anche-titolo"><h2 id="vedi-anche-titolo">Vedi anche</h2><ul><li><a href="../2610_MappaCausaleEconomia/index.html">Mappa causale dell’economia</a><small>Il documento sviluppa un metodo per mappare le variabili economiche aggiornate nel tempo, ricondurle a concetti osservabili e latenti e formulare relazioni causa-effetto verificabili.</small></li><li><a href="../2606_CompetitivitaRegionale/index.html">Competitività regionale e capacità di assorbimento</a><small>Credito, incentivi e investimenti pubblici non producono gli stessi risultati in tutti i territori: la capacità di trasformarli in sviluppo dipende dalle condizioni strutturali di partenza.</small></li><li><a href="../2610_Ciclo2021_2023/index.html">Il ciclo 2021-2023: dai prezzi alla produzione</a><small>Lo shock dei prezzi del 2021-2023 letto lungo la catena prezzi, reddito reale, fiducia, risparmio e credito, consumi, produzione e lavoro, con le serie già pubblicate.</small></li></ul></section><style>#vedi-anche{margin-top:3rem;padding-top:1rem;border-top:2px solid #007a53}#vedi-anche h2{font-size:1.3rem;border:0;margin-bottom:.6rem}#vedi-anche ul{list-style:none;padding:0;margin:0}#vedi-anche li{margin:0 0 .8rem}#vedi-anche a{font-weight:600}#vedi-anche small{display:block;color:#555}</style>
-<!-- vedi-anche:end -->
- ]]></description>
-  <category>Macroeconomia</category>
-  <guid>https://paolovolterra.com/posts/2610_CatenaContinua/</guid>
-  <pubDate>Sat, 10 Oct 2026 22:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>
