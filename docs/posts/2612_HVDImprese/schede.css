@@ -1,0 +1,14 @@
+/* Figure come schede: angoli smussati e ombra */
+main .quarto-float-fig img.figure-img {
+  box-sizing: border-box;
+  max-width: calc(100% - 40px) !important;  /* spazio per l'ombra ai lati */
+  padding: 2.8%;
+  background: #f2f6f9;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(12, 37, 56, .28);
+  margin-bottom: 1.6rem;
+}
+main .quarto-float-fig,
+main .quarto-float-fig > div { overflow: visible !important; }
+/* La matrice ha fondo bianco: cornice dello stesso colore */
+main .quarto-float-fig img[src*="fig-matrice"] { background: #fff; }
